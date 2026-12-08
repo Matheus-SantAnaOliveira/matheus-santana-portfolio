@@ -1,0 +1,9 @@
+Esta pasta recebe os screenshots dos projetos:
+- Automático via 2-Capturar-Prints-Sites.bat:
+  * convitefacil-desktop.png / convitefacil-mobile.png
+  * delalume-desktop.png / delalume-mobile.png
+  * moldevo3d-desktop.png / moldevo3d-mobile.png
+- Capturados dos seus projetos locais (via 1-Abrir-Projetos-Locais.bat ou pelo agente):
+  * f1-telemetry-desktop.png (de E:\F1 - Programa)
+  * mecatron-desktop.png (de E:\Mecatron\MecatronApp — APENAS amostras genéricas, sem dados sensíveis!)
+  * chatbot-elastic-desktop.png (diagrama visual ou print anonimizado do Chatbot NLQ)

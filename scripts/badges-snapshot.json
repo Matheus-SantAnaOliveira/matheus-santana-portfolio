@@ -1,0 +1,65 @@
+[
+  {
+    "source": "credly",
+    "id": "d30965ed-253f-4a92-91ca-e734f80ffe03",
+    "name": "AWS Cloud Quest: Serverless Developer - Training Badge",
+    "issuedAt": "2026-09-23",
+    "image": "/assets/badges/aws-cloud-quest-serverless-developer.png",
+    "verifyUrl": "https://www.credly.com/badges/d30965ed-253f-4a92-91ca-e734f80ffe03/public_url"
+  },
+  {
+    "source": "credly",
+    "id": "834498b6-74db-4cb8-bd1d-8a744fa66986",
+    "name": "AWS Cloud Quest: Solutions Architect - Training Badge",
+    "issuedAt": "2026-09-13",
+    "image": "/assets/badges/aws-cloud-quest-solutions-architect.png",
+    "verifyUrl": "https://www.credly.com/badges/834498b6-74db-4cb8-bd1d-8a744fa66986/public_url"
+  },
+  {
+    "source": "credly",
+    "id": "cf87c55e-1d83-49b6-b417-8469d71b34a3",
+    "name": "AWS Knowledge: Cloud Essentials - Training Badge",
+    "issuedAt": "2026-09-14",
+    "image": "/assets/badges/aws-knowledge-cloud-essentials.png",
+    "verifyUrl": "https://www.credly.com/badges/cf87c55e-1d83-49b6-b417-8469d71b34a3/public_url"
+  },
+  {
+    "source": "credly",
+    "id": "02b50f07-bdac-4dea-82ab-b3f051a697b5",
+    "name": "Data Analytics Essentials",
+    "issuedAt": "2026-09-21",
+    "image": "/assets/badges/data-analytics-essentials.png",
+    "verifyUrl": "https://www.credly.com/badges/02b50f07-bdac-4dea-82ab-b3f051a697b5/public_url"
+  },
+  {
+    "source": "credly",
+    "id": "333d0dd2-354b-4fa3-82a0-c3926df9a596",
+    "name": "AWS Cloud Quest: Cloud Practitioner - Training Badge",
+    "issuedAt": "2026-09-03",
+    "image": "/assets/badges/aws-cloud-quest-cloud-practitioner.png",
+    "verifyUrl": "https://www.credly.com/badges/333d0dd2-354b-4fa3-82a0-c3926df9a596/public_url"
+  },
+  {
+    "source": "credly",
+    "id": "9bd6c1d3-5d03-414f-a5fb-82b834049d82",
+    "name": "AWS Serverless Demonstrated",
+    "issuedAt": "2026-10-25",
+    "image": "/assets/badges/aws-serverless-demonstrated.png",
+    "verifyUrl": "https://www.credly.com/badges/9bd6c1d3-5d03-414f-a5fb-82b834049d82/public_url"
+  },
+  {
+    "source": "credly",
+    "id": "ff89ab38-4e3c-49c8-9008-11611ea2b2c6",
+    "name": "AWS Knowledge: Serverless - Training Badge",
+    "issuedAt": "2026-10-02",
+    "image": "/assets/badges/aws-knowledge-serverless.png",
+    "verifyUrl": "https://www.credly.com/badges/ff89ab38-4e3c-49c8-9008-11611ea2b2c6/public_url"
+  },
+  {
+    "source": "elastic",
+    "id": "caa52565-fcc5-4eeb-8908-6b98946ca95f",
+    "name": "Elastic Enabled Technical Support Contact",
+    "image": "/assets/badges/elastic-enabled-technical-support-contact.png",
+    "verifyUrl": "https://learn.elastic.co/share/gamification/badges/external/caa52565-fcc5-4eeb-8908-6b98946ca95f?lang=en"
+  }
+]

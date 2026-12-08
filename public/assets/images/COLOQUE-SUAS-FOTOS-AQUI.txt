@@ -1,0 +1,4 @@
+Coloque aqui os arquivos de imagem pessoais:
+1. avalia-2025.png  -> Foto do troféu Premiação Avalia 2025 (Ger7 Soluções)
+2. avatar-matheus.jpg -> Sua foto de perfil profissional (para o Cartão Holográfico 3D e Sobre Mim)
+3. og-cover.png -> Capa 1200x630 para compartilhamento no LinkedIn/WhatsApp (o agente pode gerar automaticamente)

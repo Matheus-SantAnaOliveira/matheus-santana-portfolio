@@ -1,0 +1,38 @@
+# Matheus Sant Ana Oliveira
+
+> Analista de Sistemas I na Ger7 Soluções | Desenvolvedor Back-end C#/.NET | Cloud AWS, ELK Stack & Observabilidade | Builder de Produtos Web & SaaS. Baseado em São Paulo/SP, Brasil.
+
+## Resumo Executivo
+Desenvolvedor back-end especializado em C#/.NET, processamento de eventos com RabbitMQ, mensageria AWS (SQS/SNS) e observabilidade em larga escala com Elastic Stack (Elasticsearch ~1,5 TB e 5 bilhões+ de documentos indexados, Logstash, Kibana, Elastic Agent, Fleet Server) e Grafana. Responsável por migração de +400 GB do Elasticsearch para a AWS e por serviço com quase 1 TB/mês de tráfego de rede. Reconhecido como Destaque do Avalia 2025 na Ger7 Soluções (Plataformas).
+
+## Formação & Roadmap 2027
+- Análise e Desenvolvimento de Sistemas — Universidade São Judas Tadeu (jan/2023 – ago/2025, concluído)
+- Bacharelado em Ciência da Computação — Universidade São Judas Tadeu (ago/2025 – dez/2026, em conclusão: 99% em dez/2026)
+- Roadmap 2027: Pós-Graduação em Inteligência Artificial (jan/2027 – dez/2027), Certificação AWS Certified Cloud Practitioner e Certificação Oficial da Elastic.
+
+## Principais Projetos de Engenharia
+- Telemetria e Análise de Corridas F1 (F1 25 -> F1 26): v1 (05/01/2026) com worker UDP C#/.NET 8 seguindo a especificação oficial da EA, Elasticsearch/Kibana e comandos de voz offline com Vosk; v2 "RaceCtrl" (21/08/2026) com API .NET 8 + SQLite (WAL, gravação em lotes), os 17 pacotes UDP do Season Pack 2026 e front-end React + TypeScript (Pit Wall, pit virtual, comparação H2H por distância, replay, modo carreira e arquivamento frio .jsonl.gz).
+- MecatronApp (.bin Hex Comparator): Ferramenta C#/.NET 8 WinForms (Krypton Toolkit) para comparação byte a byte, banco de arquivos de referência, análise de consenso por byte e resolução automática/manual de conflitos em arquivos hexadecimais .bin (sistemas embarcados).
+- Chatbot para Consulta ao Elasticsearch (NLQ): Acesso a dados em linguagem natural com respostas humanizadas para usuários não técnicos.
+
+## Produtos Web & SaaS em Produção
+- Convite Fácil: https://convitefacilapp.com.br/ (convites digitais interativos prontos em 2 min + 6 convites jogáveis)
+- DelaLume: https://delalume.web.app/ (catálogo artesanal sob encomenda com fluxo Monte seu Kit)
+- Moldevo 3D: https://moldevo3d.web.app/ (estúdio online de impressão 3D e modelagem sob encomenda em São Paulo: arte + produto, só produto ou só arte 3D; briefing guiado em 4 etapas; PLA, PETG, ABS e resina)
+- Mecatron EA: https://mecatronea.web.app/ (diagnóstico, reparo de módulos automotivos — ECU, ABS, BSI/BCM, Airbag e painéis — e sistema completo de Controle de Ordens de Serviço e Estoque: fotos pré e pós-reparo na OS, acompanhamento online pelo cliente, aprovação digital de orçamento, garantia documentada e integração com WhatsApp)
+
+## Lab Interativo
+- /lab: 7 desafios no navegador — código (C#/.NET LINQ, Python, TypeScript), mini-Kibana com parser KQL client-side, consulta SQL num banco em memória, caça a um gargalo N+1 num trace do OpenTelemetry — e um simulador visual de mensageria (Publisher → Fila → Consumer → Retry → DLQ, com redrive).
+
+## Certificações e Badges
+- AWS Serverless Demonstrated (Microcredential, out/2026 – out/2027)
+- AWS Knowledge: Serverless, AWS Cloud Quest (Serverless Developer, Solutions Architect, Cloud Practitioner), AWS Knowledge: Cloud Essentials
+- Elastic Enabled Technical Support Contact (04/06/2026), Data Analysis with Kibana, Enriching Data, Index Lifecycle Management (ILM)
+- Data Analytics Essentials (Cisco, 21/09/2026)
+- Microservices Observability, Resilience, Monitoring on .NET (Udemy, ago/2026)
+
+## Links Oficiais
+- LinkedIn: https://www.linkedin.com/in/matheus-sant-ana/
+- GitHub: https://github.com/Matheus-SantAnaOliveira
+- Credly: https://www.credly.com/users/matheus-sant-ana.cb91836a/badges/credly
+- E-mail: matheussantana3105@gmail.com

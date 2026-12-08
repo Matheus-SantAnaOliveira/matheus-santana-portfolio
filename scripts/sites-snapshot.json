@@ -1,0 +1,89 @@
+[
+  {
+    "id": "convitefacil",
+    "name": "Convite Fácil",
+    "url": "https://convitefacilapp.com.br/",
+    "capturedAt": "2026-11-27T13:21:08.686Z",
+    "desktopScreenshot": "/assets/projects/convitefacil-desktop.png",
+    "mobileScreenshot": "/assets/projects/convitefacil-mobile.png",
+    "fullScreenshot": "/assets/projects/convitefacil-full.jpg",
+    "metadata": {
+      "title": "ConviteFácil — Criar Convite Interativo Online com Lista de Presentes, Pix e RSVP",
+      "metaDesc": "Crie convite interativo online em 2 minutos: casamento, 15 anos e festa infantil com RSVP, lista de presentes com Pix e QR Code na portaria. Desde R$ 9,90.",
+      "h1": "Um link. A festa inteira dentro dele.",
+      "h2s": [
+        "Data e local",
+        "Um recado em vídeo",
+        "Álbum da Festa",
+        "Jukebox da festa",
+        "Lista de presentes",
+        "💌 Mural de Recados"
+      ]
+    }
+  },
+  {
+    "id": "delalume",
+    "name": "DelaLume",
+    "url": "https://delalume.web.app/",
+    "capturedAt": "2026-11-27T13:21:17.910Z",
+    "desktopScreenshot": "/assets/projects/delalume-desktop.png",
+    "mobileScreenshot": "/assets/projects/delalume-mobile.png",
+    "fullScreenshot": "/assets/projects/delalume-full.jpg",
+    "metadata": {
+      "title": "DelaLume — Porta-Guardanapos Artesanais e Mesa Posta",
+      "metaDesc": "Porta-guardanapos artesanais e personalizáveis feitos à mão sob encomenda para mesa posta, jantares e eventos. Escolha cores, acessórios e kits com foto real para aprovação e frete para todo o Brasil.",
+      "h1": "",
+      "h2s": [
+        "O detalhe que transforma toda a mesa.",
+        "Peças que encantam à primeira vista.",
+        "Cada trama e acabamento ganham forma pelas nossas mãos.",
+        "Cores e detalhes pensados para a sua ocasião.",
+        "Uma pequena joia para guardar entre memórias.",
+        "Uma experiência cuidadosa em cada etapa."
+      ]
+    }
+  },
+  {
+    "id": "moldevo3d",
+    "name": "Moldevo 3D",
+    "url": "https://moldevo3d.web.app/",
+    "capturedAt": "2026-11-27T13:21:26.747Z",
+    "desktopScreenshot": "/assets/projects/moldevo3d-desktop.png",
+    "mobileScreenshot": "/assets/projects/moldevo3d-mobile.png",
+    "fullScreenshot": "/assets/projects/moldevo3d-full.jpg",
+    "metadata": {
+      "title": "Moldevo3D — Impressão 3D e Modelagem Sob Encomenda",
+      "metaDesc": "Impressão 3D e modelagem sob encomenda em São Paulo com entrega para todo o Brasil. Envie seu arquivo STL, 3MF, OBJ ou STEP ou crie sua peça do zero em PLA, PETG, ABS e Resina.",
+      "h1": "IDEIAS QUE SAEM DA TELA_",
+      "h2s": [
+        "O QUE VOCÊ PRECISA?",
+        "VEJA O QUEJÁ SAIU DA TELA.",
+        "O MATERIAL MUDA O RESULTADO_",
+        "DA IDEIA AO OBJETO.",
+        "MANDAA IDEIA.",
+        "ANTES DE COMEÇAR_"
+      ]
+    }
+  },
+  {
+    "id": "mecatronea",
+    "name": "Mecatron EA",
+    "url": "https://mecatronea.web.app/",
+    "desktopScale": 2,
+    "capturedAt": "2026-12-08T22:33:38.906Z",
+    "desktopScreenshot": "/assets/projects/mecatronea-desktop.webp",
+    "mobileScreenshot": "/assets/projects/mecatronea-mobile.webp",
+    "fullScreenshot": "/assets/projects/mecatronea-full.webp",
+    "metadata": {
+      "title": "Mecatron — Gestão de Ordens de Serviço e Módulos Automotivos",
+      "metaDesc": "Sistema de controle de Ordens de Serviço (OS), acompanhamento em tempo real para clientes, estoque de módulos automotivos e custódia de ferramentas da Mecatron.",
+      "h1": "DIAGNÓSTICO E REPARODE MÓDULOS.",
+      "h2s": [
+        "O que a genteresolve.",
+        "VOCÊ APROVA.A GENTE EXECUTA.",
+        "GARANTIA EM PEÇA E EM MÃO DE OBRA, POR ESCRITO.",
+        "ONDE ENCONTRAR A MECATRON."
+      ]
+    }
+  }
+]

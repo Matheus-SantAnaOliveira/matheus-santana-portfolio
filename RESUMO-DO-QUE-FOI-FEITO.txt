@@ -1,0 +1,176 @@
+RESUMO DO QUE FOI FEITO — Portfólio Matheus Sant Ana
+Data: 26/11/2026
+======================================================================
+
+RESULTADO GERAL
+---------------
+- Os 14 componentes do components-vault foram convertidos para React +
+  TypeScript + Tailwind, com a paleta Dark Tech Editorial.
+- "npm run build" passa sem nenhum erro de TypeScript.
+- A pasta /out foi gerada limpa (4,9 MB; 139 kB de JS na primeira carga),
+  pronta para o Firebase Hosting.
+- O site foi servido localmente e conferido no Chromium em 1440px e 390px:
+  nenhuma das duas larguras tem rolagem horizontal. O único erro no console
+  é o 404 da foto de perfil (avatar-matheus.jpg), que ainda não existe.
+
+
+ETAPA 1 — DADOS REAIS (src/data/portfolio.ts)
+---------------------------------------------
+F1 Telemetry
+- Li os READMEs e docs de "E:\F1 - Programa" e enriqueci o texto com
+  detalhes reais do RaceCtrl (v2): API .NET 8 + SQLite em modo WAL com
+  gravação em lotes, os 17 pacotes UDP do Season Pack 2026, Pit Wall,
+  pit virtual (perda calibrada entre 18 e 32 s), detecção de duelos,
+  comparação H2H por distância, replay, modo carreira e arquivamento frio
+  em .jsonl.gz.
+- Stack atualizada: React + TypeScript + Vite no front da v2.
+- Imagem do projeto: recorte de um slide do seu carrossel do LinkedIn
+  (public/assets/projects/f1-telemetry-desktop.jpg).
+
+MecatronApp
+- Usei apenas os nomes dos arquivos .cs/.csproj (.NET 8, WinForms,
+  Krypton Toolkit, banco de arquivos bons, análise de consenso por byte).
+- NENHUM arquivo .bin foi aberto. A arte no site é uma amostra hexadecimal
+  genérica, identificada como tal na legenda.
+
+Moldevo 3D
+- Descrição, slogan ("Ideias que saem da tela.") e funcionalidades
+  reescritos a partir do texto real do site: três formatos de pedido,
+  briefing em 4 etapas, materiais PLA/PETG/ABS/resina, aprovação antes de
+  finalizar.
+
+Sites em produção
+- Prints desktop e mobile atualizados para Convite Fácil, DelaLume e
+  Moldevo 3D.
+- Agora também é gerado um print longo de cada site (*-full.jpg) para
+  rolar dentro da janela do navegador no portfólio.
+
+Linha do tempo
+- Os dois vídeos da F1 viraram marcos próprios (05/01/2026 e 21/08/2026),
+  cada um com botão "assistir".
+- O antigo marco "sprint 2026" foi dividido em: Credenciais Elastic
+  (Jun/2026), F1 v2 (21/08/2026) e Sprint Cloud/Dados (Ago–Out/2026).
+
+Outros ajustes de dados
+- Caminho do troféu corrigido para avalia-2025.jpg.
+- Corrigidos os caminhos locais (as barras invertidas estavam sendo
+  perdidas no texto).
+- O Chatbot NLQ deixou de usar dourado (o dourado é exclusivo do Avalia
+  2025 e do Roadmap 2027).
+
+
+ETAPA 2 — COMPONENTES DO VAULT
+------------------------------
+01 Menu Ilha Dinâmica -> DynamicIslandNav.tsx
+   Pílula com efeito de mola: vira notificação do Avalia 2025 ao abrir,
+   encolhe na rolagem mostrando a seção atual, abre um painel "Projetos";
+   no celular, abre o menu completo.
+
+02 Dock Magnético -> MagneticDock.tsx
+   Barra flutuante com ampliação estilo Mac (os ícones empurram os
+   vizinhos) e uma janela "Contato rápido" que sai do ícone. Aparece
+   depois do hero, some na seção de contato e fica oculta no celular.
+
+03 Hero Leque 3D + 04 Quantum Grid + 05 Botão Borda Orbital -> HeroFanSection.tsx
+   5 telas em leque 3D (cluster Elasticsearch, pipeline .NET -> RabbitMQ
+   -> Elasticsearch, print real do RaceCtrl, alerta Grafana, Convite Fácil
+   no celular) sobre fundo de partículas, com botão de borda orbital.
+   O Quantum Grid foi refeito em canvas puro, sem a biblioteca tsParticles
+   (cerca de 100 KB a menos).
+
+06 Odômetro + 07 Faixa de Logos -> ScaleMetricsMarquee.tsx
+   Odômetros com as métricas reais e faixa infinita de tecnologias.
+
+08 Bento Grid Vivo + 09 Cartão Holográfico 3D -> AboutBentoSection.tsx
+   Bento com pipeline (interruptor que liga/desliga o fluxo), órbita de
+   tecnologias, formação e o troféu Avalia 2025. O cartão holográfico
+   inclina com o mouse e vira ao clicar. O QR code falso do original foi
+   tirado; o verso mostra credenciais reais.
+
+10 Cards Empilhados no Scroll -> StackedEngineeringCases.tsx
+   Os 3 projetos de engenharia em cartões que se empilham na rolagem.
+   O empilhamento só liga em telas de pelo menos 1024x720 e quando todo
+   cartão cabe inteiro na tela; abaixo disso vira lista normal (evita que
+   o fim de um cartão fique escondido).
+
+11 Navegador com Abas de Projetos -> LiveProductsBrowser.tsx
+   URL digitada na barra, linha de carregamento, print real rolável dentro
+   da janela e alternância desktop/celular (no celular já abre na versão
+   mobile). O cursor de demonstração automático do original foi retirado.
+
+12 Linha do Tempo que se Desenha (OBRIGATÓRIO) -> DrawingTimelineSection.tsx
+   De 2020 até 2027: a linha se desenha na rolagem com um ponto de luz, os
+   marcos acendem, os ícones se desenham e o ano gigante vai contando.
+   A linha passa de azul para dourado no Roadmap 2027, que mostra a Pós
+   em IA de jan a dez/2027 e as certificações AWS Cloud Practitioner e
+   Elastic.
+
+13 Abas com Indicador Líquido -> CertificationsTabsSection.tsx
+   Certificações em abas (AWS, Elastic, Dados & .NET, Roadmap 2027) com
+   indicador líquido; a aba 2027 fica dourada.
+
+14 Cards com Holofote -> SpotlightSkillsContact.tsx
+   Competências em cards com holofote, seguidos da seção de contato e
+   rodapé.
+
+Arquivos de apoio criados
+- src/lib/motion.ts            (hooks de reduced-motion, media query e visibilidade)
+- src/components/ui/SmartImage.tsx   (imagem com fallback, sem layout shift)
+- src/components/ui/OrbitButton.tsx  (botão de borda orbital)
+- src/components/ui/QuantumGrid.tsx  (fundo de partículas em canvas)
+- src/components/ui/HoloCard.tsx     (cartão holográfico 3D)
+- src/app/icon.svg                   (favicon "MS")
+- src/app/globals.css                (estilos dos efeitos do vault)
+
+
+ETAPA 3 — DESEMPENHO, SEO E BUILD
+---------------------------------
+- Todos os componentes respeitam prefers-reduced-motion.
+- Animações pesadas só rodam com a seção na tela (IntersectionObserver).
+- Imagens reservam o próprio espaço (sem layout shift) e têm fallback caso
+  o arquivo não exista.
+- Adicionados: themeColor, URL canônica, imagem no card do Twitter,
+  og-cover.png (1200x630) e favicon.
+- llms.txt atualizado com os detalhes reais do RaceCtrl, MecatronApp e
+  Moldevo 3D.
+- firebase.json: os .txt de instrução dentro de public/assets não são
+  mais publicados.
+
+
+SCRIPTS
+-------
+- scripts/generate-assets.mjs (novo): gera o recorte da F1, a capa OG e a
+  cópia do CV com nome seguro para URL.
+- scripts/capture-sites.mjs (alterado): agora também gera os prints longos
+  *-full.jpg. Se recapturar os sites, rode também o generate-assets.mjs.
+
+
+IMAGENS QUE FALTAM / PENDÊNCIAS
+-------------------------------
+- public/assets/images/avatar-matheus.jpg: por enquanto o cartão
+  holográfico mostra o monograma "MS".
+- O troféu está como avalia-2025.jpg (não .png); o caminho já foi ajustado.
+- O CV foi copiado para Curriculo-Matheus-Sant-Ana.pdf para ter um link
+  limpo. O arquivo original com acentos continua na pasta e também vai
+  para o deploy; pode apagar se quiser.
+
+
+PONTOS DE ATENÇÃO
+-----------------
+- Skills: a maioria das pastas em .claude/skills/ só tem o
+  COLOQUE-SKILL-AQUI.txt, e algumas trazem .zip sem extrair. Nenhuma skill
+  foi carregada; segui o AGENTS.md e os MANIFESTs.
+- PageSpeed / Lighthouse não foi rodado.
+- O servidor MCP do Firebase não carregou na sessão, então o deploy NÃO
+  foi feito.
+
+
+COMANDOS
+--------
+npm run dev                        testar em http://localhost:3000
+npm run build                      gera /out
+npx serve out                      testar o export estático
+npm run capture:sites              recapturar os 3 sites
+node scripts/generate-assets.mjs   recorte F1, capa OG e cópia do CV
+npm run deploy                     build + firebase deploy --only hosting
+                                   (se pedir login: firebase login)
