@@ -1,0 +1,44 @@
+name: CI
+
+# Build + testes de ponta a ponta a cada push e pull request.
+# O deploy continua manual (npm run deploy), mas só sai se o build e os testes passarem.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # valores públicos (aparecem no HTML do site); o .env local não vai para o repositório
+      NEXT_PUBLIC_SITE_URL: https://matheussantanadev-imvsx.web.app
+      NEXT_PUBLIC_GA_ID: G-KBLD83M86G
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Checar tipos
+        run: npx tsc --noEmit
+
+      - name: Build (export estático)
+        run: npm run build
+
+      - name: Testes de ponta a ponta
+        run: npm run test:e2e

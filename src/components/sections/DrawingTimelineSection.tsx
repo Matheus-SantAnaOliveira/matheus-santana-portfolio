@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
-import { TIMELINE_MILESTONES, type TimelineMilestone } from "@/data/portfolio";
+import type { TimelineMilestone } from "@/data/portfolio";
+import { useContent, useT } from "@/i18n/LocaleProvider";
 
 /**
  * VAULT: components-vault/12-linha-do-tempo-que-se-desenha (OBRIGATÓRIO)
@@ -81,6 +82,7 @@ const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
 function RoadmapPlan({ bullets }: { bullets: string[] }) {
   const [main, ...rest] = bullets;
+  const t = useT();
   return (
     <div className="mt-5 rounded-xl border border-gold/20 bg-black/25 p-4">
       <div className="flex justify-between font-mono text-[10px] text-gold/70" aria-hidden="true">
@@ -95,13 +97,13 @@ function RoadmapPlan({ bullets }: { bullets: string[] }) {
       </div>
       {main && <p className="mt-3 text-sm font-medium text-amber-100">{main}</p>}
       {rest.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Certificações planejadas para 2027">
+        <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("Certificações planejadas para 2027", "Certifications planned for 2027")}>
           {rest.map((b) => (
             <li
               key={b}
               className="rounded-full border border-gold/35 bg-gold/10 px-3 py-1 font-mono text-[11px] text-gold-soft"
             >
-              {b.replace(/^Certificação Oficial( da)? /, "").replace(/\.$/, "")}
+              {b.replace(/^Certificação Oficial( da)? /, "").replace(/^Official (.+?) certification\.?$/i, "$1").replace(/\.$/, "")}
             </li>
           ))}
         </ul>
@@ -118,6 +120,7 @@ function AnimatedProgress({ value, caption, gold = false }: { value: number; cap
   const ref = useRef<HTMLDivElement | null>(null);
   const [shown, setShown] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const t = useT();
 
   useEffect(() => {
     const el = ref.current;
@@ -154,7 +157,7 @@ function AnimatedProgress({ value, caption, gold = false }: { value: number; cap
   return (
     <div ref={ref} className={`mt-5 rounded-xl border bg-black/25 p-4 ${gold ? "border-gold/30" : "border-electric/20"}`}>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">USJT · Ciência da Computação</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">USJT · {t("Ciência da Computação", "Computer Science")}</span>
         <span className="font-display text-2xl font-semibold tabular-nums text-white">
           {shown}
           <span className={gold ? "text-gold" : "text-electric"}>%</span>
@@ -186,6 +189,8 @@ function AnimatedProgress({ value, caption, gold = false }: { value: number; cap
 }
 
 export function DrawingTimelineSection() {
+  const { TIMELINE_MILESTONES } = useContent();
+  const t = useT();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLOListElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -377,20 +382,23 @@ export function DrawingTimelineSection() {
     <section id="trajetoria" className="relative border-b border-white/5 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <header className="mb-14 max-w-3xl sm:mb-20">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Trajetória · 2020 → 2027</p>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">{t("Trajetória", "Journey")} · 2020 → 2027</p>
           <h2 className="mt-4 font-display text-[clamp(2.1rem,5.4vw,4.4rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
-            Uma linha que ainda está <em className="not-italic text-electric">sendo desenhada.</em>
+            {t("Uma linha que ainda está ", "A line that is still ")}
+            <em className="not-italic text-electric">{t("sendo desenhada.", "being drawn.")}</em>
           </h2>
           <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Da base em negócios ao back-end em escala, com as duas versões da telemetria F1 no caminho e um plano fechado
-            para 2027. Role para atravessar os anos.
+            {t(
+              "Da base em negócios ao back-end em escala, com as duas versões da telemetria F1 no caminho e um plano fechado para 2027. Role para atravessar os anos.",
+              "From a business foundation to back end at scale, with both versions of the F1 telemetry along the way and a set plan for 2027. Scroll to move through the years.",
+            )}
           </p>
           <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
             <span className="inline-flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.7)]" aria-hidden="true" /> Ensino Médio · Técnico
+              <span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.7)]" aria-hidden="true" /> {t("Ensino Médio · Técnico", "High School · Technical")}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-electric" aria-hidden="true" /> Graduação, Carreira & Projetos
+              <span className="h-2 w-2 rounded-full bg-electric" aria-hidden="true" /> {t("Graduação, Carreira & Projetos", "Degrees, Career & Projects")}
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" /> Avalia 2025 & Roadmap 2027
@@ -438,7 +446,7 @@ export function DrawingTimelineSection() {
               <circle ref={headRef} r={5} className="tl-head" fill="currentColor" style={{ color: "#38BDF8", opacity: 0 }} />
             </svg>
 
-            <ol ref={listRef} className="relative" aria-label="Marcos da trajetória de 2020 a 2027">
+            <ol ref={listRef} className="relative" aria-label={t("Marcos da trajetória de 2020 a 2027", "Milestones from 2020 to 2027")}>
               {TIMELINE_MILESTONES.map((m, i) => {
                 const gold = Boolean(m.highlightGold);
                 const isRoadmap = m.category === "roadmap-2027";
@@ -496,7 +504,7 @@ export function DrawingTimelineSection() {
                           )}
                           <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${accentText}`}>
                             {m.period}
-                            {isRoadmap && <span className="ml-2 text-gold-soft">· Meta</span>}
+                            {isRoadmap && <span className="ml-2 text-gold-soft">· {t("Meta", "Goal")}</span>}
                           </p>
                           <h3 className="mt-1.5 font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
                             {m.title}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, RotateCcw, Trophy } from "lucide-react";
+import { ArrowLeft, Check, Link2, RotateCcw, Share2, Trophy } from "lucide-react";
 import { BRAND_COLORS, TechIcon } from "@/components/ui/TechIcons";
 import { CodeChallenges } from "./CodeChallenges";
 import { KqlArena, type KqlChallengeId } from "./KqlArena";
@@ -18,6 +18,63 @@ type DoneId = ChallengeId | KqlChallengeId | "sql-1" | "trace-1";
 /** Ordem = numeração dos desafios (1 a 7). */
 const ALL: DoneId[] = ["csharp", "python", "typescript", "kql-1", "kql-2", "sql-1", "trace-1"];
 const STORAGE_KEY = "lab-progress-v1";
+const LAB_URL = "https://matheussantanadev-imvsx.web.app/lab";
+const SHARE_TEXT =
+  "Completei os 7 desafios do Lab Interativo de Engenharia do Matheus Sant Ana: C#, Python, TypeScript, KQL, SQL, um trace do OpenTelemetry e uma fila com Retry/DLQ. Consegue também?";
+
+/** Compartilhar a conquista: LinkedIn, menu nativo do celular (quando existe) e copiar o link. */
+function ShareAchievement() {
+  const [copied, setCopied] = useState(false);
+  const [canNative, setCanNative] = useState(false);
+  useEffect(() => setCanNative(typeof navigator !== "undefined" && typeof navigator.share === "function"), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(`${SHARE_TEXT} ${LAB_URL}`);
+      setCopied(true);
+      trackEvent("lab_share", { method: "copy" });
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      /* clipboard bloqueado: o botão do LinkedIn continua funcionando */
+    }
+  };
+  const native = async () => {
+    try {
+      await navigator.share({ title: "Lab Interativo de Engenharia", text: SHARE_TEXT, url: LAB_URL });
+      trackEvent("lab_share", { method: "native" });
+    } catch {
+      /* usuário cancelou */
+    }
+  };
+  const btn = "inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors";
+
+  return (
+    <div className="relative mt-4 flex flex-wrap gap-2">
+      <a
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(LAB_URL)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackEvent("lab_share", { method: "linkedin" })}
+        className={`${btn} bg-[#0A66C2] text-white hover:bg-[#0b75de]`}
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+        </svg>
+        Compartilhar no LinkedIn
+      </a>
+      {canNative && (
+        <button type="button" onClick={native} className={`${btn} border border-white/15 text-zinc-100 hover:border-white/30`}>
+          <Share2 size={15} aria-hidden="true" />
+          Compartilhar
+        </button>
+      )}
+      <button type="button" onClick={copy} className={`${btn} border border-white/15 text-zinc-100 hover:border-white/30`} aria-live="polite">
+        {copied ? <Check size={15} aria-hidden="true" /> : <Link2 size={15} aria-hidden="true" />}
+        {copied ? "Link copiado!" : "Copiar link"}
+      </button>
+    </div>
+  );
+}
 
 interface TechCard {
   brand: TechBrand;
@@ -247,6 +304,7 @@ export function LabClient() {
                     Falar comigo →
                   </Link>
                 </p>
+                <ShareAchievement />
               </div>
             </div>
           </div>

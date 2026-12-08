@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight, Lock, Maximize2, X } from "lucide-react";
 import type { CertificationItem } from "@/data/portfolio";
+import { useT } from "@/i18n/LocaleProvider";
 import { SmartImage } from "@/components/ui/SmartImage";
 
 /**
@@ -100,12 +101,13 @@ function EmblemShape({ provider, fill }: { provider: Provider; fill: string }): 
 }
 
 export function BadgeEmblem({ c, size = 104 }: { c: CertificationItem; size?: number }) {
+  const t = useT();
   const goal = c.status === "meta-2027";
   const mono = MONOGRAM[c.provider];
   const rgb = GLOW[c.provider];
   const gid = `emb-${useId().replace(/:/g, "")}`;
   return (
-    <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={`Emblema ${c.issuer}`} className="drop-shadow-[0_8px_24px_rgb(var(--c)/0.35)]">
+    <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={`${t("Emblema", "Emblem")} ${c.issuer}`} className="drop-shadow-[0_8px_24px_rgb(var(--c)/0.35)]">
       <defs>
         <radialGradient id={gid} cx="50%" cy="35%" r="70%">
           <stop offset="0" stopColor={`rgb(${rgb})`} stopOpacity="0.32" />
@@ -138,6 +140,7 @@ export function BadgeEmblem({ c, size = 104 }: { c: CertificationItem; size?: nu
 
 /** Palco escuro com brilho radial + imagem oficial (ou emblema). */
 export function BadgeStage({ c, size, className = "" }: { c: CertificationItem; size: number; className?: string }) {
+  const t = useT();
   const goal = c.status === "meta-2027";
   return (
     <div
@@ -155,7 +158,7 @@ export function BadgeStage({ c, size, className = "" }: { c: CertificationItem; 
         {c.badgeImage ? (
           <SmartImage
             src={c.badgeImage}
-            alt={`Selo oficial: ${c.title}`}
+            alt={`${t("Selo oficial", "Official badge")}: ${c.title}`}
             width={size}
             height={size}
             className="object-contain drop-shadow-[0_10px_28px_rgb(var(--c)/0.4)]"
@@ -170,6 +173,7 @@ export function BadgeStage({ c, size, className = "" }: { c: CertificationItem; 
 }
 
 export function CertCard({ c, onOpen }: { c: CertificationItem; onOpen: (c: CertificationItem) => void }) {
+  const t = useT();
   const goal = c.status === "meta-2027";
   return (
     <article
@@ -182,7 +186,7 @@ export function CertCard({ c, onOpen }: { c: CertificationItem; onOpen: (c: Cert
         type="button"
         onClick={() => onOpen(c)}
         className="group/badge relative block w-full text-left"
-        aria-label={`Ampliar selo: ${c.title}`}
+        aria-label={`${t("Ampliar selo", "Enlarge badge")}: ${c.title}`}
       >
         <BadgeStage c={c} size={104} className="h-[148px] border-b border-white/[0.06]" />
         <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border border-white/10 bg-black/50 text-zinc-400 opacity-0 transition-opacity group-hover/badge:opacity-100 group-focus-visible/badge:opacity-100">
@@ -190,7 +194,7 @@ export function CertCard({ c, onOpen }: { c: CertificationItem; onOpen: (c: Cert
         </span>
         {goal && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-black/60 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-gold-soft">
-            <Lock size={10} aria-hidden="true" /> Em planejamento · 2027
+            <Lock size={10} aria-hidden="true" /> {t("Em planejamento · 2027", "Planned · 2027")}
           </span>
         )}
       </button>
@@ -203,7 +207,7 @@ export function CertCard({ c, onOpen }: { c: CertificationItem; onOpen: (c: Cert
           {!goal && <span className="shrink-0 font-mono text-[10px] text-zinc-500">{c.date}</span>}
         </div>
         <h3 className="mt-2 font-display text-[17px] font-semibold leading-snug text-white">{c.title}</h3>
-        {goal && <p className="mt-1 text-xs text-gold-soft/80">Conquista a desbloquear</p>}
+        {goal && <p className="mt-1 text-xs text-gold-soft/80">{t("Conquista a desbloquear", "Achievement to unlock")}</p>}
         {c.details && <p className="mt-2 text-sm leading-relaxed text-zinc-400">{c.details}</p>}
         {c.credentialUrl && (
           <a
@@ -212,7 +216,7 @@ export function CertCard({ c, onOpen }: { c: CertificationItem; onOpen: (c: Cert
             rel="noopener noreferrer"
             className="mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-xs text-electric hover:underline"
           >
-            Verificar credencial <ArrowUpRight size={13} aria-hidden="true" />
+            {t("Verificar credencial", "Verify credential")} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         )}
       </div>
@@ -222,6 +226,7 @@ export function CertCard({ c, onOpen }: { c: CertificationItem; onOpen: (c: Cert
 
 /** Modal leve (dialog nativo): Esc fecha, clique fora fecha, foco preso pelo navegador. */
 export function BadgeDialog({ c, onClose }: { c: CertificationItem | null; onClose: () => void }) {
+  const t = useT();
   const ref = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
@@ -251,14 +256,14 @@ export function BadgeDialog({ c, onClose }: { c: CertificationItem | null; onClo
               type="button"
               onClick={onClose}
               className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-black/60 text-zinc-300 hover:text-white"
-              aria-label="Fechar"
+              aria-label={t("Fechar", "Close")}
             >
               <X size={16} aria-hidden="true" />
             </button>
           </div>
           <div className="p-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: "rgb(var(--c))" }}>
-              {goal ? "Em planejamento · 2027" : c.date}
+              {goal ? t("Em planejamento · 2027", "Planned · 2027") : c.date}
             </p>
             <h3 id="badge-dialog-title" className="mt-2 font-display text-xl font-semibold leading-snug text-white">
               {c.title}
@@ -272,11 +277,11 @@ export function BadgeDialog({ c, onClose }: { c: CertificationItem | null; onClo
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-electric px-5 text-sm font-semibold text-obsidian transition-colors hover:bg-sky-300"
               >
-                Verificar credencial oficial <ArrowUpRight size={15} aria-hidden="true" />
+                {t("Verificar credencial oficial", "Verify official credential")} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             ) : (
               <p className="mt-6 font-mono text-[11px] text-zinc-500">
-                {goal ? "Meta do Roadmap 2027 — o selo será liberado quando a certificação for concluída." : "Credencial sem página pública de verificação."}
+                {goal ? t("Meta do Roadmap 2027 — o selo será liberado quando a certificação for concluída.", "2027 Roadmap goal — the badge unlocks once the certification is completed.") : t("Credencial sem página pública de verificação.", "Credential without a public verification page.")}
               </p>
             )}
           </div>

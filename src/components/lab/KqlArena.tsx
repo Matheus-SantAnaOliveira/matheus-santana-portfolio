@@ -193,7 +193,7 @@ export function KqlArena({ done, onSolved }: Props) {
         <div className="flex items-center gap-2 border-b border-white/[0.07] bg-black/40 px-4 py-2.5">
           <TechIcon brand="elastic" size={16} colored />
           <span className="font-mono text-[11px] text-zinc-300">Discover</span>
-          <span className="font-mono text-[11px] text-zinc-600">· logs-servicos-*</span>
+          <span className="font-mono text-[11px] text-zinc-500">· logs-servicos-*</span>
           <span className="ml-auto font-mono text-[11px] text-zinc-500">
             <span className="text-white">{result.error ? 0 : result.matches.length}</span> hits
           </span>
@@ -247,7 +247,7 @@ export function KqlArena({ done, onSolved }: Props) {
             ) : matchedNow.some(Boolean) ? (
               <span className="text-emerald-300">✓ Resultado bate com o desafio {KQL_CHALLENGES[matchedNow.findIndex(Boolean)].n}!</span>
             ) : (
-              <span className="text-zinc-600">Suporta : &gt;= &gt; &lt;= &lt; · and / or / not · aspas · curinga *</span>
+              <span className="text-zinc-500">Suporta : &gt;= &gt; &lt;= &lt; · and / or / not · aspas · curinga *</span>
             )}
           </p>
         </div>

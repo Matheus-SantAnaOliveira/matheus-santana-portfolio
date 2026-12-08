@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowUpRight, CreditCard, Lock, Monitor, RotateCw, Smartphone } from "lucide-react";
-import { LIVE_PRODUCTS } from "@/data/portfolio";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CreditCard, Lock, Monitor, RotateCw, Smartphone } from "lucide-react";
+import { useContent, useLocalePath, useT } from "@/i18n/LocaleProvider";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { useMediaQuery, usePrefersReducedMotion } from "@/lib/motion";
 
@@ -16,6 +17,9 @@ import { useMediaQuery, usePrefersReducedMotion } from "@/lib/motion";
  */
 
 export function LiveProductsBrowser() {
+  const { LIVE_PRODUCTS } = useContent();
+  const t = useT();
+  const lp = useLocalePath();
   const reduced = usePrefersReducedMotion();
   const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
   // < md: sempre a captura mobile (o print desktop ficaria espremido); o toggle só aparece do md para cima
@@ -124,14 +128,16 @@ export function LiveProductsBrowser() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <header className="mb-10 grid items-end gap-6 sm:mb-14 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Produtos em produção</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">{t("Produtos em produção", "Products in production")}</p>
             <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(2.1rem,5.4vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
-              Do zero até o domínio no ar.
+              {t("Do zero até o domínio no ar.", "From zero to a live domain.")}
             </h2>
           </div>
           <p className="max-w-[34ch] text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Quatro produtos web que concebi, construí e publiquei — com pagamento real integrado onde o negócio pede. Role
-            dentro da janela para ver o site real.
+            {t(
+              "Quatro produtos web que concebi, construí e publiquei — com pagamento real integrado onde o negócio pede. Role dentro da janela para ver o site real.",
+              "Four web products I conceived, built and shipped — with real payments integrated where the business needs them. Scroll inside the window to see the real site.",
+            )}
           </p>
         </header>
 
@@ -147,7 +153,7 @@ export function LiveProductsBrowser() {
                 <span className="h-3 w-3 rounded-full bg-[#febc2e]/80" />
                 <span className="h-3 w-3 rounded-full bg-[#28c840]/80" />
               </span>
-              <div role="tablist" aria-label="Sites em produção" className="thin-scroll flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain whitespace-nowrap">
+              <div role="tablist" aria-label={t("Sites em produção", "Live sites")} className="thin-scroll flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain whitespace-nowrap">
                 {LIVE_PRODUCTS.map((p, i) => (
                   <button
                     key={p.id}
@@ -189,13 +195,13 @@ export function LiveProductsBrowser() {
                   {!ready && <span className="ml-px inline-block h-3 w-px translate-y-0.5 bg-electric" style={{ animation: "blink-caret 1s steps(1) infinite" }} />}
                 </span>
               </div>
-              <div className="hidden shrink-0 rounded-full bg-black/40 p-0.5 md:flex" role="group" aria-label="Versão exibida">
+              <div className="hidden shrink-0 rounded-full bg-black/40 p-0.5 md:flex" role="group" aria-label={t("Versão exibida", "Displayed version")}>
                 <button
                   type="button"
                   aria-pressed={device === "desktop"}
                   onClick={() => setDevice("desktop")}
                   className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${device === "desktop" ? "bg-white/10 text-white" : "text-zinc-500"}`}
-                  aria-label="Ver versão desktop"
+                  aria-label={t("Ver versão desktop", "Show desktop version")}
                 >
                   <Monitor size={14} aria-hidden="true" />
                 </button>
@@ -204,7 +210,7 @@ export function LiveProductsBrowser() {
                   aria-pressed={device === "mobile"}
                   onClick={() => setDevice("mobile")}
                   className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${device === "mobile" ? "bg-white/10 text-white" : "text-zinc-500"}`}
-                  aria-label="Ver versão celular"
+                  aria-label={t("Ver versão celular", "Show mobile version")}
                 >
                   <Smartphone size={14} aria-hidden="true" />
                 </button>
@@ -232,14 +238,14 @@ export function LiveProductsBrowser() {
                   <SmartImage
                     key={`${product.id}-full`}
                     src={product.fullScreenshot}
-                    alt={`Página inicial de ${product.name} (${product.domain})`}
+                    alt={`${t("Página inicial de", "Home page of")} ${product.name} (${product.domain})`}
                     width={1440}
                     height={4200}
                     className="block h-auto w-full"
                     fallback={
                       <SmartImage
                         src={product.desktopScreenshot}
-                        alt={`Página inicial de ${product.name}`}
+                        alt={`${t("Página inicial de", "Home page of")} ${product.name}`}
                         width={1440}
                         height={900}
                         className="block h-auto w-full"
@@ -257,7 +263,7 @@ export function LiveProductsBrowser() {
                       <SmartImage
                         key={`${product.id}-mobile`}
                         src={product.mobileScreenshot}
-                        alt={`${product.name} no celular`}
+                        alt={`${product.name} ${t("no celular", "on mobile")}`}
                         width={780}
                         height={1688}
                         className="block h-auto w-full"
@@ -290,9 +296,17 @@ export function LiveProductsBrowser() {
               rel="noopener noreferrer"
               className="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-electric px-5 text-sm font-semibold text-obsidian transition-colors hover:bg-sky-300"
             >
-              Visitar {product.domain}
+              {t("Visitar", "Visit")} {product.domain}
               <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
+            <Link
+              href={lp(`/projetos/${product.id}`)}
+              className="group ml-2 mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-sm text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
+            >
+              {t("Ver case", "Read the case")}
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              <span className="sr-only">: {product.name}</span>
+            </Link>
           </div>
           <div>
             <ul className="space-y-3">
@@ -306,7 +320,7 @@ export function LiveProductsBrowser() {
                 <li className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-300">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
                   <span>
-                    <strong className="font-medium text-emerald-200">Pagamento em produção:</strong> {product.payment.detail}
+                    <strong className="font-medium text-emerald-200">{t("Pagamento em produção:", "Payments in production:")}</strong> {product.payment.detail}
                   </span>
                 </li>
               )}

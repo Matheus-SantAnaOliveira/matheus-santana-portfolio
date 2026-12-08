@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { useEffect, useState } from "react";
 
 /**
@@ -53,6 +55,8 @@ function loadAnalytics(gaId: string) {
 }
 
 export function CookieConsent({ gaId }: { gaId: string }) {
+  // fica no root layout, fora do LocaleProvider: o idioma vem da rota
+  const en = (usePathname() ?? "").startsWith("/en");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -80,16 +84,17 @@ export function CookieConsent({ gaId }: { gaId: string }) {
     <div
       role="dialog"
       aria-live="polite"
-      aria-label="Consentimento de cookies"
+      aria-label={en ? "Cookie consent" : "Consentimento de cookies"}
       className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-white/10 bg-graphite/95 py-2.5 pl-4 pr-2.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:left-6 sm:right-auto sm:mx-0 sm:block sm:p-5 md:bottom-28"
     >
       {/* celular: uma linha curta para não cobrir a tela; sm+: card com o texto completo */}
       <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-zinc-300 sm:hidden">
-        Analytics anônimo, só se você aceitar.
+        {en ? "Anonymous analytics, only if you accept." : "Analytics anônimo, só se você aceitar."}
       </p>
       <p className="hidden text-sm leading-relaxed text-zinc-300 sm:block">
-        Uso o Google Analytics para entender quantas pessoas visitam o portfólio. Os dados são anônimos e só são coletados se você
-        aceitar.
+        {en
+          ? "I use Google Analytics to understand how many people visit the portfolio. The data is anonymous and only collected if you accept."
+          : "Uso o Google Analytics para entender quantas pessoas visitam o portfólio. Os dados são anônimos e só são coletados se você aceitar."}
       </p>
       <div className="flex shrink-0 gap-1.5 sm:mt-4 sm:gap-2">
         <button
@@ -97,14 +102,14 @@ export function CookieConsent({ gaId }: { gaId: string }) {
           onClick={() => decide("granted")}
           className="min-h-10 rounded-full bg-electric px-3.5 text-sm font-semibold text-obsidian transition-colors hover:bg-electric-glow sm:px-4"
         >
-          Aceitar
+          {en ? "Accept" : "Aceitar"}
         </button>
         <button
           type="button"
           onClick={() => decide("denied")}
           className="min-h-10 rounded-full border border-white/15 px-3.5 text-sm text-zinc-300 transition-colors hover:border-white/30 hover:text-white sm:px-4"
         >
-          Recusar
+          {en ? "Decline" : "Recusar"}
         </button>
       </div>
     </div>
@@ -112,9 +117,10 @@ export function CookieConsent({ gaId }: { gaId: string }) {
 }
 
 export function CookiePreferencesLink({ className }: { className?: string }) {
+  const en = (usePathname() ?? "").startsWith("/en");
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))} className={className}>
-      Preferências de cookies
+      {en ? "Cookie preferences" : "Preferências de cookies"}
     </button>
   );
 }

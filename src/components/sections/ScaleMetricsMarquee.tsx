@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { METRICS, TECH_LOGOS, type MetricItem } from "@/data/portfolio";
+import type { MetricItem } from "@/data/portfolio";
+import { useContent, useLocale, useT } from "@/i18n/LocaleProvider";
 import { usePrefersReducedMotion } from "@/lib/motion";
 
 /**
@@ -14,8 +15,8 @@ import { usePrefersReducedMotion } from "@/lib/motion";
 
 const DIGITS = "01234567890123456789".split("");
 
-function formatValue(m: MetricItem): string {
-  return m.value.toLocaleString("pt-BR", {
+function formatValue(m: MetricItem, en: boolean): string {
+  return m.value.toLocaleString(en ? "en-US" : "pt-BR", {
     minimumFractionDigits: m.decimals ?? 0,
     maximumFractionDigits: m.decimals ?? 0,
   });
@@ -23,7 +24,7 @@ function formatValue(m: MetricItem): string {
 
 function Odometer({ metric, started, index }: { metric: MetricItem; started: boolean; index: number }) {
   const reduced = usePrefersReducedMotion();
-  const text = formatValue(metric);
+  const text = formatValue(metric, useLocale() === "en");
   const chars = Array.from(text);
   const [spins, setSpins] = useState(0);
   const full = `${metric.prefix ?? ""}${text}${metric.suffix}`;
@@ -78,6 +79,7 @@ function Odometer({ metric, started, index }: { metric: MetricItem; started: boo
 }
 
 export function ScaleMetricsMarquee() {
+  const { METRICS, TECH_LOGOS } = useContent();
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [started, setStarted] = useState(false);
 
@@ -98,6 +100,7 @@ export function ScaleMetricsMarquee() {
   }, []);
 
   const half = Math.ceil(TECH_LOGOS.length / 2);
+  const t = useT();
   const rows = [TECH_LOGOS.slice(0, half), TECH_LOGOS.slice(half)];
 
   return (
@@ -105,14 +108,16 @@ export function ScaleMetricsMarquee() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Escala em produção</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">{t("Escala em produção", "Scale in production")}</p>
             <h2 id="escala-titulo" className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
-              Ordem de grandeza em produção.
+              {t("Ordem de grandeza em produção.", "Production-grade orders of magnitude.")}
             </h2>
           </div>
           <p className="max-w-sm text-sm text-zinc-400">
-            Referências de escala de ambientes distribuídos que ajudei a sustentar, monitorar e migrar ao longo da minha
-            trajetória.
+            {t(
+              "Referências de escala de ambientes distribuídos que ajudei a sustentar, monitorar e migrar ao longo da minha trajetória.",
+              "Scale references from distributed environments I have helped run, monitor and migrate throughout my career.",
+            )}
           </p>
         </div>
 
@@ -132,8 +137,8 @@ export function ScaleMetricsMarquee() {
         </div>
       </div>
 
-      <div className="marquee mt-16 grid grid-cols-[minmax(0,1fr)] gap-5 overflow-hidden" aria-label="Tecnologias do dia a dia">
-        <p className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">Ecossistema do dia a dia</p>
+      <div className="marquee mt-16 grid grid-cols-[minmax(0,1fr)] gap-5 overflow-hidden" aria-label={t("Tecnologias do dia a dia", "Everyday technologies")}>
+        <p className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">{t("Ecossistema do dia a dia", "Everyday ecosystem")}</p>
         {rows.map((row, r) => (
           <ul key={r} className={`marquee__row ${r === 1 ? "is-reverse" : ""}`}>
             {[...row, ...row].map((tech, i) => (

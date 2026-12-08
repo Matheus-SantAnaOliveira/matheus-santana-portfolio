@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { GraduationCap, MapPin, Trophy } from "lucide-react";
-import { PROFILE, TIMELINE_MILESTONES } from "@/data/portfolio";
+import { useContent, useT } from "@/i18n/LocaleProvider";
 import { HoloCard } from "@/components/ui/HoloCard";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { useInView } from "@/lib/motion";
@@ -18,18 +18,19 @@ const PIPELINE = ["C#/.NET", "RabbitMQ", "Elasticsearch", "Grafana"];
 
 function PipelineTile() {
   const [on, setOn] = useState(true);
+  const t = useT();
   return (
     <div className="glass-panel flex h-full flex-col rounded-3xl p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-electric">Pipeline ao vivo</p>
-          <h3 className="mt-2 font-display text-xl font-semibold text-white">Mensageria até a observabilidade</h3>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-electric">{t("Pipeline ao vivo", "Live pipeline")}</p>
+          <h3 className="mt-2 font-display text-xl font-semibold text-white">{t("Mensageria até a observabilidade", "From messaging to observability")}</h3>
         </div>
         <button
           type="button"
           role="switch"
           aria-checked={on}
-          aria-label="Ligar ou desligar o fluxo de mensagens"
+          aria-label={t("Ligar ou desligar o fluxo de mensagens", "Turn the message flow on or off")}
           onClick={() => setOn((v) => !v)}
           className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors ${
             on ? "border-electric/60 bg-electric/30" : "border-white/15 bg-white/[0.06]"
@@ -68,26 +69,27 @@ function PipelineTile() {
         </div>
         <p className="mt-5 text-sm text-zinc-400">
           {on
-            ? "Dezenas de milhares de mensagens por dia, com alertas automatizados via webhook."
-            : "Fluxo pausado — é aqui que o alerta do Grafana avisa o time."}
+            ? t("Dezenas de milhares de mensagens por dia, com alertas automatizados via webhook.", "Tens of thousands of messages a day, with automated webhook alerts.")
+            : t("Fluxo pausado — é aqui que o alerta do Grafana avisa o time.", "Flow paused — this is where the Grafana alert warns the team.")}
         </p>
       </div>
     </div>
   );
 }
 
-const LAYERS: { n: string; name: string; items: string[] }[] = [
-  { n: "01", name: "Core", items: ["C#/.NET 8", "ASP.NET Core", "Python"] },
-  { n: "02", name: "Eventos", items: ["RabbitMQ", "Amazon SQS & SNS", "Webhooks"] },
-  { n: "03", name: "Observabilidade", items: ["Elastic Stack", "Grafana", "OpenTelemetry"] },
-  { n: "04", name: "Cloud & Web", items: ["AWS", "Docker", "Linux", "Next.js", "Firebase"] },
+const LAYERS: { n: string; name: string; en: string; items: string[] }[] = [
+  { n: "01", name: "Core", en: "Core", items: ["C#/.NET 8", "ASP.NET Core", "Python"] },
+  { n: "02", name: "Eventos", en: "Events", items: ["RabbitMQ", "Amazon SQS & SNS", "Webhooks"] },
+  { n: "03", name: "Observabilidade", en: "Observability", items: ["Elastic Stack", "Grafana", "OpenTelemetry"] },
+  { n: "04", name: "Cloud & Web", en: "Cloud & Web", items: ["AWS", "Docker", "Linux", "Next.js", "Firebase"] },
 ];
 
 function LayersTile() {
+  const t = useT();
   return (
     <div className="glass-panel flex h-full flex-col rounded-3xl p-6">
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-electric">Stack</p>
-      <h3 className="mt-2 font-display text-xl font-semibold text-white">Ecossistema em Camadas</h3>
+      <h3 className="mt-2 font-display text-xl font-semibold text-white">{t("Ecossistema em Camadas", "Layered Ecosystem")}</h3>
       <ol className="mt-5 flex flex-1 flex-col justify-end gap-1.5">
         {LAYERS.map((l) => (
           <li
@@ -99,7 +101,7 @@ function LayersTile() {
               aria-hidden="true"
             />
             <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500 transition-colors group-hover:text-sky-200">
-              <span className="text-electric/80">{l.n}</span> · {l.name}
+              <span className="text-electric/80">{l.n}</span> · {t(l.name, l.en)}
             </span>
             <span className="min-w-0 text-[13px] leading-snug text-zinc-300 transition-colors group-hover:text-white">
               {l.items.join(" · ")}
@@ -112,19 +114,21 @@ function LayersTile() {
 }
 
 function EducationTile() {
+  const { PROFILE, TIMELINE_MILESTONES } = useContent();
+  const t = useT();
   const ads = TIMELINE_MILESTONES.find((m) => m.id === "usjt-ads");
   const cc = TIMELINE_MILESTONES.find((m) => m.id === "usjt-cc");
   const road = TIMELINE_MILESTONES.find((m) => m.id === "roadmap-2027");
   const rows = [
-    ads && { title: "Análise e Desenv. de Sistemas", meta: "USJT · Concluído 2025", gold: false },
-    cc && { title: "Ciência da Computação", meta: `USJT · ${cc.period}`, gold: false },
-    road && { title: "Pós-Graduação em IA", meta: "Roadmap · Jan → Dez/2027", gold: true },
+    ads && { title: t("Análise e Desenv. de Sistemas", "Systems Analysis & Development"), meta: t("USJT · Concluído 2025", "USJT · Completed 2025"), gold: false },
+    cc && { title: t("Ciência da Computação", "Computer Science"), meta: `USJT · ${cc.period}`, gold: false },
+    road && { title: t("Pós-Graduação em IA", "Postgraduate in AI"), meta: t("Roadmap · Jan → Dez/2027", "Roadmap · Jan → Dec/2027"), gold: true },
   ].filter((r): r is { title: string; meta: string; gold: boolean } => Boolean(r));
 
   return (
     <div className="glass-panel flex h-full flex-col rounded-3xl p-6">
       <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-electric">
-        <GraduationCap size={14} aria-hidden="true" /> Formação
+        <GraduationCap size={14} aria-hidden="true" /> {t("Formação", "Education")}
       </p>
       <ul className="mt-4 space-y-3">
         {rows.map((r) => (
@@ -145,12 +149,14 @@ function EducationTile() {
 }
 
 function AwardTile() {
+  const { PROFILE } = useContent();
+  const t = useT();
   return (
     <figure className="glass-panel-gold relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-3xl">
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <SmartImage
           src={PROFILE.awardImage}
-          alt="Troféu Premiação Avalia 2025 da Ger7: Matheus Oliveira, Plataformas — Fui destaque em 2025!"
+          alt={t("Troféu Premiação Avalia 2025 da Ger7: Matheus Oliveira, Plataformas — Fui destaque em 2025!", "Ger7 Avalia 2025 Award trophy: Matheus Oliveira, Platforms — 2025 highlight")}
           width={480}
           height={640}
           className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
@@ -164,16 +170,18 @@ function AwardTile() {
       </div>
       <figcaption className="relative -mt-16 p-6">
         <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-          <Trophy size={13} aria-hidden="true" /> Premiação Avalia 2025
+          <Trophy size={13} aria-hidden="true" /> {t("Premiação Avalia 2025", "Avalia 2025 Award")}
         </p>
-        <p className="mt-2 font-display text-xl font-semibold text-white">Destaque em Plataformas</p>
-        <p className="mt-1 text-sm text-amber-100/70">Ger7 Soluções · promovido a Analista de Sistemas I</p>
+        <p className="mt-2 font-display text-xl font-semibold text-white">{t("Destaque em Plataformas", "Platforms Highlight")}</p>
+        <p className="mt-1 text-sm text-amber-100/70">{t("Ger7 Soluções · promovido a Analista de Sistemas I", "Ger7 Soluções · promoted to Systems Analyst I")}</p>
       </figcaption>
     </figure>
   );
 }
 
 export function AboutBentoSection() {
+  const { PROFILE } = useContent();
+  const t = useT();
   const sectionRef = useRef<HTMLElement | null>(null);
   const live = useInView(sectionRef, { rootMargin: "120px 0px" });
 
@@ -188,18 +196,21 @@ export function AboutBentoSection() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:grid-rows-[auto_auto_auto]">
           {/* Bio */}
           <div className="glass-panel rounded-3xl p-7 sm:p-9 md:col-span-2 lg:col-span-4 lg:row-start-1">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Sobre</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">{t("Sobre", "About")}</p>
             <h2 className="mt-4 font-display text-[clamp(1.9rem,4vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white">
-              Engenharia sólida nos bastidores. Curiosidade para construir do zero.
+              {t("Engenharia sólida nos bastidores. Curiosidade para construir do zero.", "Solid engineering behind the scenes. Curiosity to build from scratch.")}
             </h2>
             <p className="mt-5 max-w-[60ch] text-[15px] leading-relaxed text-zinc-300 sm:text-base">
-              Sou {PROFILE.fullName}, Analista de Sistemas I na Ger7 Soluções e graduando em Ciência da Computação (USJT).
-              Comecei em 2024 como estagiário criando provas de conceito em observabilidade e, em pouco mais de dois anos,
-              passei a atuar diretamente em sistemas distribuídos de alto volume, mensageria e nuvem.
+              {t(
+                `Sou ${PROFILE.fullName}, Analista de Sistemas I na Ger7 Soluções e graduando em Ciência da Computação (USJT). Comecei em 2024 como estagiário criando provas de conceito em observabilidade e, em pouco mais de dois anos, passei a atuar diretamente em sistemas distribuídos de alto volume, mensageria e nuvem.`,
+                `I'm ${PROFILE.fullName}, Systems Analyst I at Ger7 Soluções and a Computer Science student (USJT). I started in 2024 as an intern building observability proofs of concept and, in a little over two years, moved on to working directly with high-volume distributed systems, messaging and cloud.`,
+              )}
             </p>
             <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-zinc-400 sm:text-base">
-              Gosto de entender como as coisas funcionam por baixo dos panos — seja investigando bytes em um arquivo binário,
-              capturando telemetria de corrida em tempo real ou colocando produtos web completos no ar.
+              {t(
+                "Gosto de entender como as coisas funcionam por baixo dos panos — seja investigando bytes em um arquivo binário, capturando telemetria de corrida em tempo real ou colocando produtos web completos no ar.",
+                "I like understanding how things work under the hood — whether that means inspecting bytes in a binary file, capturing race telemetry in real time or shipping complete web products.",
+              )}
             </p>
           </div>
 

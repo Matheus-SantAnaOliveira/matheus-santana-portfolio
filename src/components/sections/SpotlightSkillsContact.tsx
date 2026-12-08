@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Activity, ArrowRight, ArrowUpRight, Check, Cloud, Copy, FileDown, FlaskConical, Github, Linkedin, MessageCircle, Server, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { PROFILE, SKILL_PILLARS } from "@/data/portfolio";
+import { useContent, useT } from "@/i18n/LocaleProvider";
 import { CookiePreferencesLink } from "@/components/ui/CookieConsent";
 import { OrbitActionButton } from "@/components/ui/OrbitButton";
 import { BRAND_COLORS, TechIcon } from "@/components/ui/TechIcons";
@@ -24,6 +24,8 @@ const ICONS: Record<string, ReactNode> = {
 };
 
 export function SpotlightSkillsContact() {
+  const { PROFILE, SKILL_PILLARS } = useContent();
+  const t = useT();
   const groupRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -96,9 +98,9 @@ export function SpotlightSkillsContact() {
       <section id="competencias" className="relative border-b border-white/5 py-24 sm:py-32">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <header className="mb-12 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Competências</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">{t("Competências", "Skills")}</p>
             <h2 className="mt-4 font-display text-[clamp(2rem,5vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
-              Quatro frentes, uma mesma disciplina.
+              {t("Quatro frentes, uma mesma disciplina.", "Four fronts, one discipline.")}
             </h2>
           </header>
 
@@ -149,7 +151,7 @@ export function SpotlightSkillsContact() {
                   )}
                 </ul>
                 <p className="mt-auto border-t border-dashed border-white/[0.08] pt-4 font-mono text-[11px] leading-relaxed text-zinc-500 [overflow-wrap:anywhere] sm:text-xs">
-                  <span className="sr-only">Exemplo de entrega: </span>
+                  <span className="sr-only">{t("Exemplo de entrega:", "Delivery example:")} </span>
                   <span className="text-electric/80">{p.proof.slice(0, 1)}</span>
                   {p.proof.slice(1)}
                 </p>
@@ -170,11 +172,13 @@ export function SpotlightSkillsContact() {
                 </span>
                 <div>
                   <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
-                    Quer testar um pouco disso na prática?
+                    {t("Quer testar um pouco disso na prática?", "Want to try some of this hands-on?")}
                   </h3>
                   <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
-                    Preparei um Lab Interativo com desafios rápidos de código, consultas KQL no estilo Kibana e um simulador vivo
-                    de filas + DLQ.
+                    {t(
+                      "Preparei um Lab Interativo com desafios rápidos de código, consultas KQL no estilo Kibana e um simulador vivo de filas + DLQ.",
+                      "I built an Interactive Lab with quick code challenges, Kibana-style KQL queries and a live queue + DLQ simulator (in Portuguese).",
+                    )}
                   </p>
                 </div>
               </div>
@@ -183,7 +187,7 @@ export function SpotlightSkillsContact() {
                 onClick={() => trackEvent("lab_cta_click", { source: "skills_banner" })}
                 className="group inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 self-start rounded-full bg-electric px-6 text-[15px] font-semibold text-obsidian transition-colors hover:bg-sky-300 md:self-auto"
               >
-                Abrir Lab Interativo
+                {t("Abrir Lab Interativo", "Open the Interactive Lab")}
                 <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             </div>
@@ -197,13 +201,15 @@ export function SpotlightSkillsContact() {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Contato</p>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">{t("Contato", "Contact")}</p>
           <h2 className="mx-auto mt-4 max-w-[20ch] font-display text-[clamp(2.1rem,5.6vw,4.2rem)] font-bold leading-[1.03] tracking-[-0.035em] text-white">
-            Curtiu o que viu por aqui? Bora trocar uma ideia.
+            {t("Curtiu o que viu por aqui? Bora trocar uma ideia.", "Liked what you saw? Let's talk.")}
           </h2>
           <p className="mx-auto mt-5 max-w-[52ch] text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Se quiser saber mais sobre algum projeto, falar sobre engenharia, cloud e IA, ou conversar sobre oportunidades
-            na área, é só chamar.
+            {t(
+              "Se quiser saber mais sobre algum projeto, falar sobre engenharia, cloud e IA, ou conversar sobre oportunidades na área, é só chamar.",
+              "If you want to know more about a project, talk engineering, cloud and AI, or discuss opportunities, just reach out.",
+            )}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -211,7 +217,7 @@ export function SpotlightSkillsContact() {
               onClick={copyEmail}
               icon={copied ? <Check size={15} strokeWidth={2.6} /> : <Copy size={15} strokeWidth={2.4} />}
             >
-              {copied ? "E-mail copiado!" : "Copiar e-mail"}
+              {copied ? t("E-mail copiado!", "Email copied!") : t("Copiar e-mail", "Copy email")}
             </OrbitActionButton>
             <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className={secondary}>
               <Linkedin size={17} aria-hidden="true" />
@@ -223,13 +229,13 @@ export function SpotlightSkillsContact() {
             </a>
             <a href={PROFILE.cvPath} download className={secondary}>
               <FileDown size={17} aria-hidden="true" />
-              Baixar CV (PDF)
+              {t("Baixar CV (PDF)", "Download CV (PDF, PT)")}
             </a>
           </div>
 
           <p className="mt-6 text-sm text-zinc-500">
             <span className="sr-only" aria-live="polite">
-              {copied ? `${PROFILE.email} copiado para a área de transferência` : ""}
+              {copied ? `${PROFILE.email} ${t("copiado para a área de transferência", "copied to the clipboard")}` : ""}
             </span>
             <span className="font-mono text-xs">{PROFILE.email}</span>
             <span className="mx-2 text-zinc-700" aria-hidden="true">·</span>
@@ -250,10 +256,18 @@ export function SpotlightSkillsContact() {
           <p>
             © {year} {PROFILE.fullName} · {PROFILE.location}
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <a
+              href="https://github.com/Matheus-SantAnaOliveira/matheus-santana-portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-electric"
+            >
+              {t("Código-fonte do site", "Site source code")}
+            </a>
             <CookiePreferencesLink className="hover:text-electric" />
             <a href="#topo" className="font-mono uppercase tracking-[0.16em] hover:text-electric">
-              Voltar ao topo ↑
+              {t("Voltar ao topo ↑", "Back to top ↑")}
             </a>
           </div>
         </footer>

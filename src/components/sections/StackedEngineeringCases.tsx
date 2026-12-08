@@ -2,8 +2,10 @@
 
 import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
-import { ENGINEERING_PROJECTS, type EngineeringProject } from "@/data/portfolio";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import type { EngineeringProject } from "@/data/portfolio";
+import { useContent, useLocalePath, useT } from "@/i18n/LocaleProvider";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { useMediaQuery } from "@/lib/motion";
 
@@ -61,10 +63,11 @@ const CELL_STYLE: Record<CellKind, string> = {
 };
 
 function HexDiffArt() {
+  const t = useT();
   return (
     <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/40">
       <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-        <span>hex diff · referência × defeituoso</span>
+        <span>hex diff · {t("referência × defeituoso", "reference × faulty")}</span>
         <span className="text-electric">8 × 8</span>
       </div>
       <div className="relative p-4 font-mono text-[11px] sm:text-xs">
@@ -73,7 +76,7 @@ function HexDiffArt() {
           style={{ animation: "scan-row 4.8s steps(8) infinite" }}
           aria-hidden="true"
         />
-        <table className="relative w-full border-separate border-spacing-1" aria-label="Amostra genérica de comparação hexadecimal">
+        <table className="relative w-full border-separate border-spacing-1" aria-label={t("Amostra genérica de comparação hexadecimal", "Generic hex comparison sample")}>
           <tbody>
             {HEX_ROWS.map((row, r) => (
               <tr key={r}>
@@ -92,35 +95,36 @@ function HexDiffArt() {
       </div>
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.07] px-4 py-2.5 font-mono text-[10px] text-zinc-500">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-sm bg-rose-400/70" aria-hidden="true" /> Diferente
+          <span className="h-2 w-2 rounded-sm bg-rose-400/70" aria-hidden="true" /> {t("Diferente", "Different")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-sm bg-violet-300/60" aria-hidden="true" /> Ambíguo
+          <span className="h-2 w-2 rounded-sm bg-violet-300/60" aria-hidden="true" /> {t("Ambíguo", "Ambiguous")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-sm bg-emerald-400/70" aria-hidden="true" /> Aplicado
+          <span className="h-2 w-2 rounded-sm bg-emerald-400/70" aria-hidden="true" /> {t("Aplicado", "Applied")}
         </span>
-        <span className="ml-auto">amostra genérica · sem dados reais</span>
+        <span className="ml-auto">{t("amostra genérica · sem dados reais", "generic sample · no real data")}</span>
       </figcaption>
     </figure>
   );
 }
 
 function NlqFlowArt() {
+  const t = useT();
   const k = (t: string) => <span className="text-sky-200">&quot;{t}&quot;</span>;
   return (
     <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 p-4 sm:p-5">
       <div className="flex justify-end">
         <p className="max-w-[85%] rounded-2xl rounded-br-md bg-electric/15 px-4 py-2.5 text-sm text-sky-100">
-          Quais serviços tiveram mais erros 5xx nas últimas 24h?
+          {t("Quais serviços tiveram mais erros 5xx nas últimas 24h?", "Which services had the most 5xx errors in the last 24h?")}
         </p>
       </div>
       <div className="my-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500" aria-hidden="true">
         <span className="h-px flex-1 bg-white/10" />
-        linguagem natural → consulta
+        {t("linguagem natural → consulta", "natural language → query")}
         <span className="h-px flex-1 bg-white/10" />
       </div>
-      <pre className="thin-scroll overflow-x-auto rounded-xl border border-white/[0.07] bg-graphite p-3 font-mono text-[11px] leading-relaxed text-zinc-400">
+      <pre tabIndex={0} aria-label={t("Consulta gerada", "Generated query")} className="thin-scroll overflow-x-auto rounded-xl border border-white/[0.07] bg-graphite p-3 font-mono text-[11px] leading-relaxed text-zinc-400">
         <code>
           <span className="text-electric">GET</span> app-logs-*/_search{"\n"}
           {"{ "}
@@ -140,15 +144,18 @@ function NlqFlowArt() {
       </pre>
       <div className="mt-3 flex">
         <p className="max-w-[85%] rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-zinc-200">
-          Nos últimos 24h, o serviço de pedidos concentrou 64% dos erros 502 (pico às 14h20). Quer detalhar por rota?
+          {t(
+            "Nos últimos 24h, o serviço de pedidos concentrou 64% dos erros 502 (pico às 14h20). Quer detalhar por rota?",
+            "In the last 24h, the orders service accounted for 64% of the 502 errors (peak at 2:20 pm). Want a breakdown by route?",
+          )}
         </p>
       </div>
-      <figcaption className="mt-3 font-mono text-[10px] text-zinc-500">exemplo ilustrativo · observabilidade de microserviços</figcaption>
+      <figcaption className="mt-3 font-mono text-[10px] text-zinc-500">{t("exemplo ilustrativo · observabilidade de microserviços", "illustrative example · microservices observability")}</figcaption>
     </figure>
   );
 }
 
-function ProjectArt({ project }: { project: EngineeringProject }) {
+export function ProjectArt({ project }: { project: EngineeringProject }) {
   if (project.visual === "hex-diff") return <HexDiffArt />;
   if (project.visual === "nlq-flow") return <NlqFlowArt />;
   return (
@@ -178,6 +185,9 @@ function ProjectArt({ project }: { project: EngineeringProject }) {
 /* ------------------------------------------------------------------ */
 
 export function StackedEngineeringCases() {
+  const { ENGINEERING_PROJECTS } = useContent();
+  const t = useT();
+  const lp = useLocalePath();
   const bigScreen = useMediaQuery(STACK_QUERY);
   const listRef = useRef<HTMLOListElement | null>(null);
   const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -290,13 +300,16 @@ export function StackedEngineeringCases() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <header className="mb-12 grid items-end gap-6 sm:mb-16 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Engenharia & projetos autorais</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">{t("Engenharia & projetos autorais", "Engineering & personal projects")}</p>
             <h2 className="mt-4 max-w-[18ch] font-display text-[clamp(2.1rem,5.4vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
-              Do pacote UDP ao byte do arquivo.
+              {t("Do pacote UDP ao byte do arquivo.", "From the UDP packet to the file byte.")}
             </h2>
           </div>
           <p className="max-w-[34ch] text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Projetos que construí fora do expediente para resolver problemas reais — tempo real, baixo nível e IA aplicada.
+            {t(
+              "Projetos que construí fora do expediente para resolver problemas reais — tempo real, baixo nível e IA aplicada.",
+              "Projects I built outside work hours to solve real problems — real time, low level and applied AI.",
+            )}
           </p>
         </header>
 
@@ -322,7 +335,7 @@ export function StackedEngineeringCases() {
                 className="flex w-full items-center gap-4 border-b border-white/[0.07] px-5 text-left font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:text-white sm:px-8"
                 style={{ height: STEP }}
               >
-                <span className="sr-only">Ir para o projeto {p.title}:</span>
+                <span className="sr-only">{t("Ir para o projeto", "Go to project")} {p.title}:</span>
                 <span className="text-electric">{String(i + 1).padStart(2, "0")}</span>
                 <span className="min-w-0 flex-1 truncate">{p.badge}</span>
                 <span className="hidden rounded-full border border-white/10 px-3 py-1.5 normal-case tracking-normal text-zinc-300 sm:inline">
@@ -350,6 +363,14 @@ export function StackedEngineeringCases() {
                   </ul>
 
                   <div className="mt-6 flex flex-wrap gap-2 lg:mt-auto lg:pt-6">
+                    <Link
+                      href={lp(`/projetos/${p.id}`)}
+                      className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-electric px-4 text-sm font-semibold text-obsidian transition-colors hover:bg-sky-300"
+                    >
+                      {t("Ver case completo", "Read the full case")}
+                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <span className="sr-only">: {p.title}</span>
+                    </Link>
                     {p.links.map((l) => {
                       const isVideo = /v[íi]deo/i.test(l.label);
                       const external = /^https?:/.test(l.url);

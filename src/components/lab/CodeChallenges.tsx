@@ -139,7 +139,20 @@ export function CodeChallenges({ active, onSelect, done, onSolved }: Props) {
               id={`code-tab-${c.id}`}
               aria-selected={sel}
               aria-controls="code-panel"
+              type="button"
+              tabIndex={sel ? 0 : -1}
               onClick={() => onSelect(c.id)}
+              onKeyDown={(e) => {
+                // padrão WAI-ARIA de abas: setas/Home/End movem a seleção e o foco
+                const n = CODE_CHALLENGES.length;
+                const to =
+                  e.key === "ArrowRight" ? (i + 1) % n : e.key === "ArrowLeft" ? (i - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+                if (to < 0) return;
+                e.preventDefault();
+                const id = CODE_CHALLENGES[to].id;
+                onSelect(id);
+                document.getElementById(`code-tab-${id}`)?.focus();
+              }}
               className={`flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl border px-3.5 text-sm transition-colors ${
                 sel ? "border-electric/40 bg-electric/10 text-white" : "border-white/10 bg-white/[0.02] text-zinc-400 hover:text-zinc-200"
               }`}
@@ -170,7 +183,7 @@ export function CodeChallenges({ active, onSelect, done, onSolved }: Props) {
               <TechIcon brand={CHALLENGE_BRAND[ch.id]} size={13} colored />
               <span className="truncate">{ch.file}</span>
             </span>
-            <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600 sm:inline">lab · sandbox</span>
+            <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 sm:inline">lab · sandbox</span>
           </div>
 
           <div className="thin-scroll overflow-x-auto py-3 font-mono text-[12.5px] leading-[1.9] sm:text-[13px]">

@@ -540,18 +540,18 @@ export function QueueSimulator({ onMissionComplete }: Props) {
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#07090d]">
           <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Log de eventos · ao vivo</p>
-            <span className="font-mono text-[10px] text-zinc-600">{state.log.length} linhas</span>
+            <span className="font-mono text-[10px] text-zinc-500">{state.log.length} linhas</span>
           </div>
           <ol className="thin-scroll h-64 overflow-y-auto px-4 py-2 font-mono text-[11.5px] leading-[1.85]" aria-live="polite" aria-relevant="additions">
-            {state.log.length === 0 && <li className="text-zinc-600">Publique uma mensagem para ver o fluxo…</li>}
+            {state.log.length === 0 && <li className="text-zinc-500">Publique uma mensagem para ver o fluxo…</li>}
             {state.log.map((l) => (
               <li key={l.n} className="flex gap-3 whitespace-nowrap">
-                <span className="text-zinc-600">{fmtTime(l.at)}</span>
+                <span className="text-zinc-500">{fmtTime(l.at)}</span>
                 <span className={`w-[118px] shrink-0 ${EVENT_STYLE[l.event]}`}>
                   {l.event === "RETRY" ? `RETRY ${l.detail}` : l.event}
                 </span>
                 {l.msg !== undefined && <span className="text-zinc-400">msg#{l.msg}</span>}
-                {l.detail && l.event !== "RETRY" && <span className="truncate text-zinc-600">{l.detail}</span>}
+                {l.detail && l.event !== "RETRY" && <span className="truncate text-zinc-500">{l.detail}</span>}
               </li>
             ))}
           </ol>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Check, Copy } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { useContent, useT } from "@/i18n/LocaleProvider";
 import { SmartImage } from "@/components/ui/SmartImage";
 
 /**
@@ -18,10 +18,11 @@ import { SmartImage } from "@/components/ui/SmartImage";
  * O "flipper" é um div role="button" porque o verso contém outro botão (button dentro de button é inválido).
  */
 
-const FICHA: [string, string][] = [
-  ["Atuação", "Back-end & Observabilidade"],
-  ["Prêmio", "Destaque Avalia 2025"],
-  ["Próximo passo", "Pós em IA (2027)"],
+/** [rótulo pt, valor pt, rótulo en, valor en, cor] */
+const FICHA: [string, string, string, string, string][] = [
+  ["Atuação", "Back-end & Observabilidade", "Focus", "Back-end & Observability", "text-zinc-200"],
+  ["Prêmio", "Destaque Avalia 2025", "Award", "Avalia 2025 Highlight", "text-gold-soft"],
+  ["Próximo passo", "Pós em IA (2027)", "Next step", "AI Postgrad (2027)", "text-sky-200"],
 ];
 
 // Barras do "código" decorativo do verso (larguras fixas: render determinístico no export estático)
@@ -58,6 +59,8 @@ function AvatarInitials() {
 }
 
 export function HoloCard() {
+  const { PROFILE } = useContent();
+  const t = useT();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
   const shadowRef = useRef<HTMLDivElement | null>(null);
@@ -139,14 +142,6 @@ export function HoloCard() {
     };
   }, []);
 
-  const onFlipKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.target !== e.currentTarget) return;
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      setFlipped((f) => !f);
-    }
-  };
-
   const onCopy = async (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     if (await copyText(PROFILE.email)) setCopied(true);
@@ -160,13 +155,10 @@ export function HoloCard() {
         aria-hidden="true"
       />
       <div ref={tiltRef} className="relative aspect-[1.586] w-full max-w-[400px] [transform-style:preserve-3d]">
+        {/* clique/toque em qualquer ponto vira o cartão; no teclado, o botão "virar" abaixo faz o mesmo
+            (o cartão não é role=button porque o verso tem outro botão dentro) */}
         <div
-          role="button"
-          tabIndex={0}
-          aria-pressed={flipped}
-          aria-label={flipped ? "Verso do cartão de identificação. Ative para ver a frente." : "Cartão de identificação. Ative para virar e ver o verso."}
           onClick={() => setFlipped((f) => !f)}
-          onKeyDown={onFlipKey}
           className="holo-flipper absolute inset-0 cursor-pointer rounded-[20px] text-left"
           data-flipped={flipped ? "true" : "false"}
         >
@@ -214,7 +206,7 @@ export function HoloCard() {
 
               <div>
                 <span className="block font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-400">
-                  Analista de Sistemas I · Ger7
+                  {t("Analista de Sistemas I · Ger7", "Systems Analyst I · Ger7")}
                 </span>
                 <span className="holo-foil-text mt-1.5 block font-display text-[clamp(1.25rem,2.4vw,1.6rem)] font-semibold leading-tight">
                   {PROFILE.shortName}
@@ -235,11 +227,11 @@ export function HoloCard() {
 
             <div className="absolute inset-x-0 bottom-0 top-[27%] flex flex-col justify-between px-[6%] pb-[5%]">
               <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 gap-y-[3px] font-mono text-[10px] leading-tight">
-                {FICHA.map(([k, v]) => (
+                {FICHA.map(([k, v, kEn, vEn, color]) => (
                   <div key={k} className="contents">
-                    <dt className="whitespace-nowrap text-[9px] uppercase tracking-[0.06em] text-zinc-500">{k}:</dt>
-                    <dd className={`tracking-[-0.01em] ${k === "Prêmio" ? "text-gold-soft" : k === "Próximo passo" ? "text-sky-200" : "text-zinc-200"}`}>
-                      {v}
+                    <dt className="whitespace-nowrap text-[9px] uppercase tracking-[0.06em] text-zinc-500">{t(k, kEn)}:</dt>
+                    <dd className={`tracking-[-0.01em] ${color}`}>
+                      {t(v, vEn)}
                     </dd>
                   </div>
                 ))}
@@ -264,18 +256,26 @@ export function HoloCard() {
                       ? "border-emerald-400/50 bg-emerald-400/10 text-emerald-200"
                       : "border-electric/40 bg-electric/10 text-sky-100 hover:border-electric/70 hover:bg-electric/20"
                   }`}
-                  aria-label={copied ? "E-mail copiado" : `Copiar e-mail ${PROFILE.email}`}
+                  aria-label={copied ? t("E-mail copiado", "Email copied") : `${t("Copiar e-mail", "Copy email")} ${PROFILE.email}`}
                 >
                   {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
-                  {copied ? "Copiado!" : "Copiar e-mail"}
+                  {copied ? t("Copiado!", "Copied!") : t("Copiar e-mail", "Copy email")}
                 </button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <p className="absolute bottom-0 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500" aria-live="polite">
-        {copied ? `${PROFILE.email} copiado` : flipped ? "Clique para ver a frente" : "Clique para virar"}
+      <button
+        type="button"
+        onClick={() => setFlipped((f) => !f)}
+        aria-pressed={flipped}
+        className="absolute bottom-0 min-h-8 rounded-full px-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-white"
+      >
+        {copied ? `${PROFILE.email} ${t("copiado", "copied")}` : flipped ? t("Clique para ver a frente", "Click to see the front") : t("Clique para virar", "Click to flip")}
+      </button>
+      <p className="sr-only" aria-live="polite">
+        {copied ? `${PROFILE.email} ${t("copiado para a área de transferência", "copied to the clipboard")}` : ""}
       </p>
     </div>
   );

@@ -6,6 +6,7 @@ interface EventMap {
   lab_challenge_complete: { challenge_id: string; challenge_number: number };
   lab_all_complete: { total: number };
   lab_mission_complete: { mission: "dlq_redrive" };
+  lab_share: { method: "linkedin" | "native" | "copy" };
   lab_cta_click: { source: "skills_banner" | "nav_desktop" | "nav_mobile" | "engineering_case" };
 }
 

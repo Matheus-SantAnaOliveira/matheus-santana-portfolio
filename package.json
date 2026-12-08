@@ -12,7 +12,10 @@
     "fetch:badges": "node scripts/download-badges.mjs && node scripts/optimize-images.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "inspect:local": "powershell -ExecutionPolicy Bypass -File scripts/inspect-local-projects.ps1",
-    "deploy": "npm run build && firebase deploy --only hosting"
+    "deploy": "npm run build && npm run test:e2e && firebase deploy --only hosting",
+    "test:e2e": "node tests/e2e.mjs",
+    "og:lab": "node scripts/generate-lab-og.mjs",
+    "og:cases": "node scripts/generate-case-og.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -25,6 +28,7 @@
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "autoprefixer": "^10.4.20",
+    "axe-core": "^4.14.1",
     "playwright": "^1.65.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",

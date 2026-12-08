@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
-import { CERTIFICATIONS, PROFILE, type CertificationItem } from "@/data/portfolio";
+import type { CertificationItem } from "@/data/portfolio";
+import { useContent, useT } from "@/i18n/LocaleProvider";
 import { BadgeDialog, CertCard } from "@/components/ui/CertBadge";
 
 /**
@@ -13,10 +14,10 @@ import { BadgeDialog, CertCard } from "@/components/ui/CertBadge";
  * Cada card exibe o selo oficial (ou emblema vetorial do emissor) e abre um modal com o selo ampliado.
  */
 
-const TABS: { key: CertificationItem["category"]; label: string }[] = [
+const TABS: { key: CertificationItem["category"]; label: string; en?: string }[] = [
   { key: "aws", label: "AWS" },
   { key: "elastic", label: "Elastic" },
-  { key: "dados-dotnet", label: "Dados & .NET" },
+  { key: "dados-dotnet", label: "Dados & .NET", en: "Data & .NET" },
   { key: "roadmap-2027", label: "Roadmap 2027" },
 ];
 
@@ -27,6 +28,7 @@ const ROADMAP_INDEX = TABS.findIndex((t) => t.key === "roadmap-2027");
  * `wide`: vira uma faixa horizontal de largura total (quando ficaria sozinho na última linha da grade).
  */
 function NextStepCard({ wide, onGo }: { wide: boolean; onGo: () => void }) {
+  const tr = useT();
   return (
     <button
       type="button"
@@ -45,17 +47,19 @@ function NextStepCard({ wide, onGo }: { wide: boolean; onGo: () => void }) {
         </span>
         <span className="block">
           <span className="inline-flex rounded-full border border-gold/40 bg-black/40 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-gold-soft">
-            Próximo passo · 2027
+            {tr("Próximo passo · 2027", "Next step · 2027")}
           </span>
-          <span className="mt-3 block font-display text-xl font-semibold tracking-[-0.02em] text-white">E vem mais por aí...</span>
+          <span className="mt-3 block font-display text-xl font-semibold tracking-[-0.02em] text-white">{tr("E vem mais por aí...", "And there's more to come...")}</span>
           <span className="mt-2 block max-w-[62ch] text-sm leading-relaxed text-zinc-400">
-            Em 2027, evoluindo de credenciais e badges para certificações oficiais (AWS Certified Cloud Practitioner e Elastic)
-            + Pós-Graduação em IA.
+            {tr(
+              "Em 2027, evoluindo de credenciais e badges para certificações oficiais (AWS Certified Cloud Practitioner e Elastic) + Pós-Graduação em IA.",
+              "In 2027, moving from credentials and badges to official certifications (AWS Certified Cloud Practitioner and Elastic) + a Postgraduate Degree in AI.",
+            )}
           </span>
         </span>
       </span>
       <span className="relative inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold text-gold-soft">
-        Ver metas de 2027
+        {tr("Ver metas de 2027", "See the 2027 goals")}
         <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </span>
     </button>
@@ -63,6 +67,8 @@ function NextStepCard({ wide, onGo }: { wide: boolean; onGo: () => void }) {
 }
 
 export function CertificationsTabsSection() {
+  const { CERTIFICATIONS, PROFILE } = useContent();
+  const tr = useT();
   const [current, setCurrent] = useState(0);
   const [dir, setDir] = useState(1);
   const [leaving, setLeaving] = useState<number | null>(null);
@@ -167,11 +173,13 @@ export function CertificationsTabsSection() {
         <header className="mx-auto mb-10 max-w-2xl text-center">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric">Certificações & badges</p>
           <h2 className="mt-4 font-display text-[clamp(2rem,5vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
-            {earned} credenciais conquistadas. E vem mais em 2027.
+            {tr(`${earned} credenciais conquistadas. E vem mais em 2027.`, `${earned} credentials earned. More coming in 2027.`)}
           </h2>
           <p className="mx-auto mt-5 max-w-[56ch] text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Em 2027, o foco é evoluir de badges e credenciais técnicas para certificações oficiais em Cloud e Observabilidade —
-            junto com a Pós em IA.
+            {tr(
+              "Em 2027, o foco é evoluir de badges e credenciais técnicas para certificações oficiais em Cloud e Observabilidade — junto com a Pós em IA.",
+              "In 2027 the focus is moving from technical badges and credentials to official Cloud and Observability certifications — alongside the AI postgraduate degree.",
+            )}
           </p>
           <a
             href={PROFILE.credlyUrl}
@@ -179,14 +187,14 @@ export function CertificationsTabsSection() {
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs text-electric hover:underline"
           >
-            Ver todos os badges no Credly <ArrowUpRight size={13} aria-hidden="true" />
+            {tr("Ver todos os badges no Credly", "See all badges on Credly")} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </header>
 
         <div
           ref={listRef}
           role="tablist"
-          aria-label="Categorias de certificação"
+          aria-label={tr("Categorias de certificação", "Certification categories")}
           className="relative mx-auto mb-6 flex w-max max-w-full overflow-x-auto rounded-full border border-white/10 bg-black/50 p-1.5 [scrollbar-width:none]"
         >
           <span className="pointer-events-none absolute inset-1.5" style={{ filter: "url(#ltabs-goo)" }} aria-hidden="true">
@@ -221,7 +229,7 @@ export function CertificationsTabsSection() {
                   selected ? "text-obsidian delay-100" : t.key === "roadmap-2027" ? "text-gold-soft/80 hover:text-gold-soft" : "text-zinc-300 hover:text-white"
                 }`}
               >
-                {t.label}
+                {t.en ? tr(t.label, t.en) : t.label}
                 <span className={`font-mono text-[10px] ${selected ? "text-obsidian/70" : "text-zinc-500"}`}>{count}</span>
               </button>
             );
@@ -257,8 +265,10 @@ export function CertificationsTabsSection() {
               >
                 {t.key === "roadmap-2027" && (
                   <p className="mb-4 rounded-2xl border border-gold/25 bg-black/30 px-5 py-4 text-sm leading-relaxed text-amber-100/80">
-                    Plano de 2027: unir a base em back-end distribuído e observabilidade com Inteligência Artificial
-                    aplicada — Pós-Graduação de janeiro a dezembro e duas certificações oficiais.
+                    {tr(
+                      "Plano de 2027: unir a base em back-end distribuído e observabilidade com Inteligência Artificial aplicada — Pós-Graduação de janeiro a dezembro e duas certificações oficiais.",
+                      "2027 plan: combine the distributed back-end and observability foundation with applied Artificial Intelligence — a postgraduate degree from January to December and two official certifications.",
+                    )}
                   </p>
                 )}
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

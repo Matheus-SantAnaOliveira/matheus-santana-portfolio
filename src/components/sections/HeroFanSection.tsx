@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Bell, ChevronLeft, ChevronRight, FileDown, Pause, Play, X } from "lucide-react";
-import { LIVE_PRODUCTS, PROFILE } from "@/data/portfolio";
+import { LIVE_PRODUCTS } from "@/data/portfolio";
+import { useContent, useLocale, useT } from "@/i18n/LocaleProvider";
 import { OrbitButton } from "@/components/ui/OrbitButton";
 import { QuantumGrid } from "@/components/ui/QuantumGrid";
 import { SmartImage } from "@/components/ui/SmartImage";
@@ -26,11 +27,12 @@ const DOCS_TARGET = 5_000_000_000;
 
 function DocsCounter({ animate }: { animate: boolean }) {
   const ref = useRef<HTMLSpanElement | null>(null);
+  const nf = useLocale() === "en" ? "en-US" : "pt-BR";
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const fmt = (n: number) => Math.round(n).toLocaleString("pt-BR");
+    const fmt = (n: number) => Math.round(n).toLocaleString(nf);
     if (!animate) {
       el.textContent = fmt(DOCS_TARGET);
       return;
@@ -45,11 +47,11 @@ function DocsCounter({ animate }: { animate: boolean }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [animate]);
+  }, [animate, nf]);
 
   return (
     <span ref={ref} className="tabular-nums">
-      {DOCS_TARGET.toLocaleString("pt-BR")}
+      {DOCS_TARGET.toLocaleString(nf)}
     </span>
   );
 }
@@ -60,11 +62,13 @@ const CARD_H = 196;
 
 /** Carrossel com scroll-snap que substitui o leque 3D abaixo de lg — sem 3D, sem sobreposição. */
 function HeroCarousel({ animate }: { animate: boolean }) {
+  const en = useLocale() === "en";
+  const t = useT();
   return (
     <div className="min-w-0 lg:hidden">
       <ul
         className="thin-scroll -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6"
-        aria-label="Telas do trabalho em destaque"
+        aria-label={t("Telas do trabalho em destaque", "Featured work screens")}
       >
         {SLOTS.map((s, i) => {
           const n = s.native ?? 1;
@@ -81,7 +85,7 @@ function HeroCarousel({ animate }: { animate: boolean }) {
                 >
                   <div style={{ width: nw * k, height: nh * k }} className="relative">
                     <div className="absolute left-0 top-0 origin-top-left" style={{ width: nw, height: nh, transform: `scale(${k.toFixed(4)})` }}>
-                      {s.render(animate)}
+                      {s.render(animate, en)}
                     </div>
                   </div>
                 </div>
@@ -89,15 +93,15 @@ function HeroCarousel({ animate }: { animate: boolean }) {
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-electric">
                     {String(i + 1).padStart(2, "0")}/{String(SLOTS.length).padStart(2, "0")}
                   </p>
-                  <p className="mt-1 font-display text-base font-semibold text-white">{s.label}</p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-400">{s.caption}</p>
+                  <p className="mt-1 font-display text-base font-semibold text-white">{en ? s.labelEn : s.label}</p>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-400">{en ? s.captionEn : s.caption}</p>
                 </figcaption>
               </figure>
             </li>
           );
         })}
       </ul>
-      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Deslize para ver as telas →</p>
+      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{t("Deslize para ver as telas →", "Swipe to see the screens →")}</p>
     </div>
   );
 }
@@ -116,20 +120,20 @@ function ScreenChrome({ title, children }: { title: string; children: ReactNode 
   );
 }
 
-function PipelineScreen() {
+function PipelineScreen({ en }: { en: boolean }) {
   // id único: a tela aparece no leque (lg+) e no carrossel (< lg) ao mesmo tempo no DOM
   const gradId = `hero-area-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
-      <ScreenChrome title="arquitetura · fluxo de eventos">
+      <ScreenChrome title={en ? "architecture · event flow" : "arquitetura · fluxo de eventos"}>
         <div className="flex h-full flex-col p-3">
           <div className="flex items-center justify-between gap-1 font-mono text-[8.5px] uppercase tracking-[0.1em] text-zinc-400">
             <span>Back-end</span>
             <span className="text-electric">→</span>
-            <span>Mensageria</span>
+            <span>{en ? "Messaging" : "Mensageria"}</span>
             <span className="text-electric">→</span>
             <span className="text-center leading-tight">Consumer / Webhook</span>
             <span className="text-electric">→</span>
-            <span>Banco</span>
+            <span>{en ? "Database" : "Banco"}</span>
           </div>
           <svg viewBox="0 0 280 100" className="mt-2 w-full flex-1" preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -154,7 +158,7 @@ function PipelineScreen() {
               style={{ ["--dash" as string]: 400, animation: "draw-line 4.5s cubic-bezier(.6,0,.3,1) infinite" }}
             />
           </svg>
-          <p className="mt-1 font-mono text-[9px] text-zinc-500">processamento assíncrono · alta vazão diária</p>
+          <p className="mt-1 font-mono text-[9px] text-zinc-500">{en ? "async processing · high daily throughput" : "processamento assíncrono · alta vazão diária"}</p>
         </div>
       </ScreenChrome>
   );
@@ -164,6 +168,8 @@ interface Slot {
   id: string;
   label: string;
   caption: string;
+  labelEn: string;
+  captionEn: string;
   x: number;
   y: number;
   z: number;
@@ -176,10 +182,9 @@ interface Slot {
    * original e borra qualquer ampliação.
    */
   native?: number;
-  render: (animate: boolean) => ReactNode;
+  render: (animate: boolean, en: boolean) => ReactNode;
 }
 
-const HERO_CHIPS = ["C#/.NET + RabbitMQ", "Elastic Stack + AWS", `${LIVE_PRODUCTS.length} produtos web no ar`];
 
 const convite = LIVE_PRODUCTS.find((p) => p.id === "convite-facil");
 
@@ -188,17 +193,19 @@ const SLOTS: Slot[] = [
     id: "elastic",
     label: "Cluster Elasticsearch",
     caption: "Cluster Elasticsearch de produção em escala de bilhões de documentos, com Elastic Agent, Fleet Server e ILM.",
+    labelEn: "Elasticsearch Cluster",
+    captionEn: "Production Elasticsearch cluster at billion-document scale, with Elastic Agent, Fleet Server and ILM.",
     x: 228,
     y: 170,
     z: 30,
     r: -7,
     w: 330,
     h: 210,
-    render: (animate) => (
-      <ScreenChrome title="elastic · cluster de produção">
+    render: (animate, en) => (
+      <ScreenChrome title={en ? "elastic · production cluster" : "elastic · cluster de produção"}>
         <div className="flex h-full flex-col justify-between p-4 font-mono">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">documentos indexados</p>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">{en ? "documents indexed" : "documentos indexados"}</p>
             <p className="mt-1 font-display text-[26px] font-semibold leading-none text-white">
               <DocsCounter animate={animate} />
               <span className="text-electric">+</span>
@@ -207,7 +214,7 @@ const SLOTS: Slot[] = [
           <div className="space-y-2 text-[10px] text-zinc-400">
             <div>
               <div className="flex justify-between">
-                <span>ciclo de vida · ILM</span>
+                <span>{en ? "lifecycle · ILM" : "ciclo de vida · ILM"}</span>
                 <span className="text-zinc-200">hot → warm → cold</span>
               </div>
               <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
@@ -230,29 +237,33 @@ const SLOTS: Slot[] = [
     id: "pipeline",
     label: "Arquitetura orientada a eventos",
     caption: "Fluxo assíncrono de ponta a ponta: o back-end publica, a mensageria desacopla, consumers e webhooks processam e o banco persiste — feito para alta vazão diária.",
+    labelEn: "Event-driven architecture",
+    captionEn: "End-to-end async flow: the back end publishes, messaging decouples, consumers and webhooks process and the database persists — built for high daily throughput.",
     x: 478,
     y: 138,
     z: 0,
     r: 6,
     w: 300,
     h: 190,
-    render: () => <PipelineScreen />,
+    render: (_a, en) => <PipelineScreen en={en} />,
   },
   {
     id: "f1",
     label: "RaceCtrl — Telemetria F1",
     caption: "Print real do RaceCtrl (F1 Telemetry v2): voltas sobrepostas sincronizadas por distância e domínio por trecho.",
+    labelEn: "RaceCtrl — F1 Telemetry",
+    captionEn: "Real RaceCtrl screenshot (F1 Telemetry v2): overlaid laps synced by distance and per-section dominance.",
     x: 410,
     y: 352,
     z: 70,
     r: 3,
     w: 360,
     h: 238,
-    render: () => (
+    render: (_a, en) => (
       <ScreenChrome title="racectrl · h2h · interlagos">
         <SmartImage
           src="/assets/projects/f1-telemetry-desktop-sm.webp"
-          alt="RaceCtrl comparando voltas no Autódromo José Carlos Pace"
+          alt={en ? "RaceCtrl comparing laps at Interlagos" : "RaceCtrl comparando voltas no Autódromo José Carlos Pace"}
           width={958}
           height={598}
           priority
@@ -270,13 +281,15 @@ const SLOTS: Slot[] = [
     id: "alert",
     label: "Alerta automatizado",
     caption: "Alertas no Grafana disparados via webhook para o time — observabilidade que avisa antes do usuário perceber.",
+    labelEn: "Automated alert",
+    captionEn: "Grafana alerts fired via webhook to the team — observability that warns before users notice.",
     x: 176,
     y: 410,
     z: 110,
     r: -4,
     w: 262,
     h: 96,
-    render: () => (
+    render: (_a, en) => (
       <div className="flex h-full items-center gap-3 rounded-2xl border border-white/10 bg-[#0b1018]/95 p-3 text-left shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)]">
         <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-electric/15 text-electric">
           <Bell size={18} />
@@ -284,8 +297,8 @@ const SLOTS: Slot[] = [
         </span>
         <span className="min-w-0">
           <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-500">grafana · webhook</span>
-          <span className="block truncate text-[13px] font-semibold text-white">Alerta automatizado enviado</span>
-          <span className="block truncate text-[11px] text-zinc-400">Pipeline Logstash monitorado</span>
+          <span className="block truncate text-[13px] font-semibold text-white">{en ? "Automated alert sent" : "Alerta automatizado enviado"}</span>
+          <span className="block truncate text-[11px] text-zinc-400">{en ? "Logstash pipeline monitored" : "Pipeline Logstash monitorado"}</span>
         </span>
       </div>
     ),
@@ -296,6 +309,8 @@ const SLOTS: Slot[] = [
     caption: convite
       ? `${convite.name} em produção (${convite.domain}): ${convite.tagline}`
       : "Produto web em produção.",
+    labelEn: convite ? `${convite.name} on mobile` : "Product on mobile",
+    captionEn: convite ? `${convite.name} in production (${convite.domain}): one link, the whole party inside it.` : "Web product in production.",
     x: 604,
     y: 326,
     z: 140,
@@ -303,12 +318,12 @@ const SLOTS: Slot[] = [
     w: 136,
     h: 284,
     native: 1.65,
-    render: () => (
+    render: (_a, en) => (
       <div className="h-full w-full overflow-hidden rounded-[36px] border-[8px] border-zinc-800 bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95)]">
         {convite ? (
           <SmartImage
             src={convite.mobileScreenshot.replace(/\.webp$/, "-sm.webp")}
-            alt={`${convite.name} no celular`}
+            alt={en ? `${convite.name} on mobile` : `${convite.name} no celular`}
             width={1170}
             height={2532}
             className="h-full w-full object-cover object-top [image-rendering:auto]"
@@ -321,6 +336,10 @@ const SLOTS: Slot[] = [
 ];
 
 export function HeroFanSection() {
+  const { PROFILE } = useContent();
+  const t = useT();
+  const en = useLocale() === "en";
+  const heroChips = ["C#/.NET + RabbitMQ", "Elastic Stack + AWS", t(`${LIVE_PRODUCTS.length} produtos web no ar`, `${LIVE_PRODUCTS.length} web products live`)];
   const reduced = usePrefersReducedMotion();
   const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
   const isLg = useMediaQuery("(min-width: 1024px)");
@@ -496,24 +515,24 @@ export function HeroFanSection() {
           <p className="mt-6 max-w-[56ch] text-base leading-relaxed text-zinc-300 sm:text-lg">{PROFILE.subheadline}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3" onPointerEnter={() => setSpread(1.1)} onPointerLeave={() => setSpread(1)}>
-            <OrbitButton href="#engenharia">Ver projetos</OrbitButton>
+            <OrbitButton href="#engenharia">{t("Ver projetos", "View projects")}</OrbitButton>
             <a
               href={PROFILE.cvPath}
               download
               className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 text-[15px] font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
             >
               <FileDown size={17} aria-hidden="true" />
-              Baixar CV
+              {t("Baixar CV", "Download CV (PT)")}
             </a>
           </div>
 
-          <ul className="mt-9 flex flex-wrap gap-2 font-mono text-[11px] sm:text-xs" aria-label="Destaques">
-            {HERO_CHIPS.map((c) => (
+          <ul className="mt-9 flex flex-wrap gap-2 font-mono text-[11px] sm:text-xs" aria-label={t("Destaques", "Highlights")}>
+            {heroChips.map((c) => (
               <li key={c} className="rounded-full border border-electric/25 bg-electric/[0.07] px-3 py-1.5 text-sky-100">
                 {c}
               </li>
             ))}
-            <li className="rounded-full border border-gold/35 bg-gold/10 px-3 py-1.5 text-gold-soft">Destaque Avalia 2025</li>
+            <li className="rounded-full border border-gold/35 bg-gold/10 px-3 py-1.5 text-gold-soft">{t("Destaque Avalia 2025", "Avalia 2025 Highlight Award")}</li>
           </ul>
         </div>
 
@@ -540,34 +559,37 @@ export function HeroFanSection() {
                 }}
               >
                 {isLg && SLOTS.map((s, i) => {
-                  const t = slotTransform(s, i);
+                  const tr = slotTransform(s, i);
                   return (
-                    <button
+                    <div
                       key={s.id}
-                      type="button"
-                      aria-label={`${s.label} — ampliar`}
-                      aria-pressed={focused === i}
                       onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(i)}
                       onPointerLeave={() => setHovered((h) => (h === i ? null : h))}
-                      onFocus={() => setHovered(i)}
-                      onBlur={() => setHovered((h) => (h === i ? null : h))}
-                      onClick={() => setFocused((f) => (f === i ? null : i))}
-                      className="hero-slot absolute left-0 top-0 cursor-pointer rounded-xl text-left focus-visible:outline-offset-4"
+                      className="hero-slot absolute left-0 top-0 rounded-xl text-left"
                       style={{
                         width: s.w * (s.native ?? 1),
                         height: s.h * (s.native ?? 1),
-                        transform: t.transform,
-                        opacity: t.opacity,
-                        zIndex: t.zIndex,
+                        transform: tr.transform,
+                        opacity: tr.opacity,
+                        zIndex: tr.zIndex,
                         transition: reduced ? "none" : "transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s ease",
                         transitionDelay: entered ? "0s" : `${0.1 + i * 0.09}s`,
                       }}
                     >
-                      {/* Miniatura decorativa: o nome acessível vem do aria-label do botão */}
+                      {/* Miniatura decorativa; o botão transparente por cima dá o nome acessível e recebe clique/foco */}
                       <span aria-hidden="true" className="block h-full w-full">
-                        {s.render(!reduced && !paused)}
+                        {s.render(!reduced && !paused, en)}
                       </span>
-                    </button>
+                      <button
+                        type="button"
+                        aria-label={`${en ? s.labelEn : s.label} — ${t("ampliar", "zoom in")}`}
+                        aria-pressed={focused === i}
+                        onFocus={() => setHovered(i)}
+                        onBlur={() => setHovered((h) => (h === i ? null : h))}
+                        onClick={() => setFocused((f) => (f === i ? null : i))}
+                        className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-offset-4"
+                      />
+                    </div>
                   );
                 })}
               </div>
@@ -582,23 +604,23 @@ export function HeroFanSection() {
                   <span className="font-mono text-electric">
                     {String((focused ?? 0) + 1).padStart(2, "0")}/{String(SLOTS.length).padStart(2, "0")}
                   </span>{" "}
-                  <strong className="font-semibold text-zinc-100">{current.label}.</strong> {current.caption}
+                  <strong className="font-semibold text-zinc-100">{en ? current.labelEn : current.label}.</strong> {en ? current.captionEn : current.caption}
                 </>
               ) : (
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-                  Toque ou clique numa tela para ampliar
+                  {t("Toque ou clique numa tela para ampliar", "Tap or click a screen to zoom in")}
                 </span>
               )}
             </p>
             {current && (
               <>
-                <button type="button" onClick={() => step(-1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-zinc-300 hover:text-white" aria-label="Tela anterior">
+                <button type="button" onClick={() => step(-1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-zinc-300 hover:text-white" aria-label={t("Tela anterior", "Previous screen")}>
                   <ChevronLeft size={16} aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => step(1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-zinc-300 hover:text-white" aria-label="Próxima tela">
+                <button type="button" onClick={() => step(1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-zinc-300 hover:text-white" aria-label={t("Próxima tela", "Next screen")}>
                   <ChevronRight size={16} aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => setFocused(null)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-zinc-300 hover:text-white" aria-label="Voltar ao leque">
+                <button type="button" onClick={() => setFocused(null)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-zinc-300 hover:text-white" aria-label={t("Voltar ao leque", "Back to the fan")}>
                   <X size={16} aria-hidden="true" />
                 </button>
               </>
@@ -608,7 +630,7 @@ export function HeroFanSection() {
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-zinc-300 hover:text-white"
-                aria-label={paused ? "Retomar animações" : "Pausar animações"}
+                aria-label={paused ? t("Retomar animações", "Resume animations") : t("Pausar animações", "Pause animations")}
                 aria-pressed={paused}
               >
                 {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}

@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, FlaskConical, Menu, Trophy, X } from "lucide-react";
-import { ENGINEERING_PROJECTS, LIVE_PRODUCTS, PROFILE } from "@/data/portfolio";
+import { ArrowUpRight, ChevronDown, FlaskConical, Languages, Menu, Trophy, X } from "lucide-react";
+import { useContent, useLocale, useLocalePath, useT } from "@/i18n/LocaleProvider";
 import { useMediaQuery, usePrefersReducedMotion } from "@/lib/motion";
 import { trackEvent } from "@/lib/analytics";
 
@@ -18,20 +18,20 @@ import { trackEvent } from "@/lib/analytics";
 type TopView = "toast" | "compact" | "bar" | "mobile";
 
 const SECTIONS = [
-  { id: "topo", label: "Início" },
-  { id: "sobre", label: "Sobre" },
-  { id: "engenharia", label: "Engenharia" },
-  { id: "produtos", label: "Produtos" },
-  { id: "trajetoria", label: "Trajetória" },
-  { id: "certificacoes", label: "Certificações" },
-  { id: "competencias", label: "Competências" },
-  { id: "contato", label: "Contato" },
+  { id: "topo", label: "Início", en: "Home" },
+  { id: "sobre", label: "Sobre", en: "About" },
+  { id: "engenharia", label: "Engenharia", en: "Engineering" },
+  { id: "produtos", label: "Produtos", en: "Products" },
+  { id: "trajetoria", label: "Trajetória", en: "Journey" },
+  { id: "certificacoes", label: "Certificações", en: "Certifications" },
+  { id: "competencias", label: "Competências", en: "Skills" },
+  { id: "contato", label: "Contato", en: "Contact" },
 ] as const;
 
 const BAR_LINKS = [
-  { id: "sobre", label: "Sobre" },
-  { id: "trajetoria", label: "Trajetória" },
-  { id: "certificacoes", label: "Certificações" },
+  { id: "sobre", label: "Sobre", en: "About" },
+  { id: "trajetoria", label: "Trajetória", en: "Journey" },
+  { id: "certificacoes", label: "Certificações", en: "Certifications" },
 ] as const;
 
 const MOBILE_LINKS = SECTIONS.filter((s) => s.id !== "topo");
@@ -62,14 +62,26 @@ function Monogram({ small = false }: { small?: boolean }) {
 }
 
 interface DynamicIslandNavProps {
-  /** "lab": usada na rota /lab — as âncoras apontam para a home ("/#sobre") e o Lab aparece como ativo. */
-  variant?: "home" | "lab";
+  /**
+   * "lab": rota /lab — as âncoras apontam para a home ("/#sobre") e o Lab aparece como ativo.
+   * "page": páginas internas (cases) — âncoras apontam para a home do idioma.
+   */
+  variant?: "home" | "lab" | "page";
+  /** Link para a mesma página no outro idioma (padrão: home do outro idioma). */
+  altHref?: string;
 }
 
-export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
+export function DynamicIslandNav({ variant = "home", altHref }: DynamicIslandNavProps) {
+  const { ENGINEERING_PROJECTS, LIVE_PRODUCTS, PROFILE } = useContent();
+  const t = useT();
+  const locale = useLocale();
+  const lp = useLocalePath();
+  const en = locale === "en";
+  const label = (s: { label: string; en: string }) => (en ? s.en : s.label);
   const onLab = variant === "lab";
-  /** Âncora de seção: na home é "#id"; no /lab vira "/#id". */
-  const hrefFor = (id: string) => (onLab ? `/#${id}` : `#${id}`);
+  /** Âncora de seção: na home é "#id"; fora dela vira "/#id" (ou "/en#id"). */
+  const hrefFor = (id: string) => (variant === "home" ? `#${id}` : `${lp("/")}#${id}`);
+  const langHref = altHref ?? (en ? "/" : "/en");
   const isMobile = useMediaQuery("(max-width: 767px)");
   const reduced = usePrefersReducedMotion();
 
@@ -185,7 +197,14 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
     setMenuOpen(false);
   };
 
-  const activeLabel = onLab ? "Lab Interativo" : (SECTIONS.find((s) => s.id === active)?.label ?? "Início");
+  const activeSection = SECTIONS.find((s) => s.id === active);
+  const activeLabel = onLab
+    ? t("Lab Interativo", "Interactive Lab")
+    : variant === "page"
+      ? t("Projetos", "Projects")
+      : activeSection
+        ? label(activeSection)
+        : t("Início", "Home");
   const transition = reduced
     ? "none"
     : `width .55s ${SPRING}, height .55s ${SPRING}, border-radius .45s ${SPRING}`;
@@ -199,7 +218,7 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
       <nav
-        aria-label="Navegação principal"
+        aria-label={t("Navegação principal", "Main navigation")}
         className="pointer-events-auto relative overflow-hidden border border-white/10 bg-black/85 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl"
         style={{
           width: size ? `${size.w}px` : undefined,
@@ -244,8 +263,8 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
               <Trophy size={15} />
             </span>
             <span className="text-sm text-zinc-200">
-              <strong className="font-semibold text-gold-soft">Destaque Avalia 2025</strong>
-              <span className="hidden text-zinc-400 sm:inline"> · Plataformas · Ger7</span>
+              <strong className="font-semibold text-gold-soft">{t("Destaque Avalia 2025", "Avalia 2025 Highlight")}</strong>
+              <span className="hidden text-zinc-400 sm:inline"> · {t("Plataformas", "Platforms")} · Ger7</span>
             </span>
             <ArrowUpRight size={14} className="text-zinc-500" aria-hidden="true" />
           </a>
@@ -280,9 +299,10 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
           aria-hidden={view !== "bar"}
         >
           <div className="flex items-center gap-1 p-1.5">
-            <a href={hrefFor("topo")} className="mr-1 flex items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-3" aria-label="Início">
+            <a href={hrefFor("topo")} className="mr-1 flex items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-3">
               <Monogram />
-              <span className="hidden font-display text-sm font-semibold text-white lg:inline">{PROFILE.shortName}</span>
+              {/* abaixo de lg o nome some visualmente mas continua sendo o nome acessível do link */}
+              <span className="sr-only font-display text-sm font-semibold text-white lg:not-sr-only">{PROFILE.shortName}</span>
             </a>
             <a
               href={hrefFor("sobre")}
@@ -290,7 +310,7 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
                 active === "sobre" ? "text-white" : "text-zinc-400"
               }`}
             >
-              Sobre
+              {t("Sobre", "About")}
             </a>
             <button
               ref={projectsBtnRef}
@@ -305,7 +325,7 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
               }}
               onClick={() => setPanelOpen((o) => !o)}
             >
-              Projetos
+              {t("Projetos", "Projects")}
               <ChevronDown
                 size={14}
                 className={`transition-transform duration-300 ${panelOpen ? "rotate-180" : ""}`}
@@ -320,7 +340,7 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
                   active === l.id ? "text-white" : "text-zinc-400"
                 }`}
               >
-                {l.label}
+                {label(l)}
               </a>
             ))}
             <Link
@@ -340,7 +360,17 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
               href={hrefFor("contato")}
               className="ml-1 rounded-full bg-electric px-4 py-2 text-sm font-semibold text-obsidian transition-colors hover:bg-sky-300"
             >
-              Contato
+              {t("Contato", "Contact")}
+            </a>
+            <a
+              href={langHref}
+              hrefLang={en ? "pt-BR" : "en"}
+              lang={en ? "pt-BR" : "en"}
+              className="ml-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 font-mono text-xs text-zinc-400 transition-colors hover:text-white"
+            >
+              <Languages size={14} aria-hidden="true" />
+              {en ? "PT" : "EN"}
+              <span className="sr-only">{en ? " — Ver em português" : " — View in English"}</span>
             </a>
           </div>
         </div>
@@ -367,7 +397,7 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
               type="button"
               aria-expanded={menuOpen}
               aria-controls="island-menu"
-              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-label={menuOpen ? t("Fechar menu", "Close menu") : t("Abrir menu", "Open menu")}
               className="grid h-10 w-10 place-items-center rounded-full bg-white/[0.06] text-white"
               onClick={() => setMenuOpen((o) => !o)}
             >
@@ -389,27 +419,25 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
         >
           <div className="grid grid-cols-2 gap-3 border-t border-white/10 p-3">
             <div>
-              <p className="px-3 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">Engenharia</p>
+              <p className="px-3 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">{t("Engenharia", "Engineering")}</p>
               {ENGINEERING_PROJECTS.map((p) => (
-                <a
+                <Link
                   key={p.id}
-                  href={hrefFor("engenharia")}
+                  href={lp(`/projetos/${p.id}`)}
                   onClick={closeAll}
                   className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.05]"
                 >
                   <span className="block truncate text-sm font-medium text-zinc-100">{p.title.split(" — ")[0]}</span>
                   <span className="block font-mono text-[11px] text-electric/80">{p.badge}</span>
-                </a>
+                </Link>
               ))}
             </div>
             <div>
-              <p className="px-3 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">Em produção</p>
+              <p className="px-3 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">{t("Em produção", "In production")}</p>
               {LIVE_PRODUCTS.map((p) => (
-                <a
+                <Link
                   key={p.id}
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={lp(`/projetos/${p.id}`)}
                   onClick={closeAll}
                   className="group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.05]"
                 >
@@ -422,14 +450,14 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
                     className="shrink-0 text-zinc-500 transition-colors group-hover:text-electric"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               ))}
               <a
                 href={hrefFor("produtos")}
                 onClick={closeAll}
                 className="mt-1 block rounded-xl px-3 py-2 font-mono text-[11px] text-electric hover:bg-white/[0.05]"
               >
-                Ver no navegador interativo →
+                {t("Ver no navegador interativo →", "See in the interactive browser →")}
               </a>
             </div>
           </div>
@@ -459,9 +487,9 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
               >
                 <span className="inline-flex items-center gap-2.5">
                   <FlaskConical size={16} className="text-electric" aria-hidden="true" />
-                  Lab Interativo
+                  {t("Lab Interativo", "Interactive Lab")}
                   <span className="rounded-full bg-electric/15 px-1.5 py-px font-mono text-[9px] uppercase tracking-[0.14em] text-electric">
-                    novo
+                    {t("novo", "new")}
                   </span>
                 </span>
                 <PulseDot />
@@ -476,7 +504,7 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
                     active === l.id ? "bg-white/[0.06] text-white" : "text-zinc-300"
                   }`}
                 >
-                  {l.label}
+                  {label(l)}
                   {active === l.id && <span className="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true" />}
                 </a>
               </li>
@@ -488,8 +516,19 @@ export function DynamicIslandNav({ variant = "home" }: DynamicIslandNavProps) {
                 onClick={closeAll}
                 className="flex min-h-11 items-center justify-between rounded-xl px-3 text-[15px] font-medium text-electric"
               >
-                Baixar currículo (PDF)
+                {t("Baixar currículo (PDF)", "Download résumé (PDF, PT)")}
                 <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={langHref}
+                hrefLang={en ? "pt-BR" : "en"}
+                lang={en ? "pt-BR" : "en"}
+                className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-[15px] text-zinc-300"
+              >
+                <Languages size={16} aria-hidden="true" />
+                {en ? "Ver em português" : "View in English"}
               </a>
             </li>
           </ul>

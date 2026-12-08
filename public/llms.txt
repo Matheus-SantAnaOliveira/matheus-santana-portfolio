@@ -21,6 +21,11 @@ Desenvolvedor back-end especializado em C#/.NET, processamento de eventos com Ra
 - Moldevo 3D: https://moldevo3d.web.app/ (estúdio online de impressão 3D e modelagem sob encomenda em São Paulo: arte + produto, só produto ou só arte 3D; briefing guiado em 4 etapas; PLA, PETG, ABS e resina)
 - Mecatron EA: https://mecatronea.web.app/ (diagnóstico, reparo de módulos automotivos — ECU, ABS, BSI/BCM, Airbag e painéis — e sistema completo de Controle de Ordens de Serviço e Estoque: fotos pré e pós-reparo na OS, acompanhamento online pelo cliente, aprovação digital de orçamento, garantia documentada e integração com WhatsApp)
 
+## Páginas de case (PT e EN)
+- /projetos/f1-telemetry, /projetos/mecatron-app, /projetos/chatbot-elasticsearch: projetos autorais de engenharia (arquitetura, destaques, links).
+- /projetos/convite-facil, /projetos/mecatron-ea, /projetos/moldevo3d, /projetos/delalume: produtos web em produção (como funcionam, funcionalidades, capturas).
+- Versão em inglês de tudo (exceto o Lab): /en e /en/projetos/<slug>.
+
 ## Lab Interativo
 - /lab: 7 desafios no navegador — código (C#/.NET LINQ, Python, TypeScript), mini-Kibana com parser KQL client-side, consulta SQL num banco em memória, caça a um gargalo N+1 num trace do OpenTelemetry — e um simulador visual de mensageria (Publisher → Fila → Consumer → Retry → DLQ, com redrive).
 

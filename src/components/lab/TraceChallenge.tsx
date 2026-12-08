@@ -106,7 +106,7 @@ export function TraceChallenge({ done, onSolved }: { done: boolean; onSolved: ()
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/[0.07] bg-black/40 px-4 py-2.5">
           <TechIcon brand="opentelemetry" size={16} colored />
           <span className="font-mono text-[11px] text-zinc-300">Trace</span>
-          <span className="font-mono text-[11px] text-zinc-600">4bf92f3577b34da6</span>
+          <span className="font-mono text-[11px] text-zinc-500">4bf92f3577b34da6</span>
           <span className="ml-auto font-mono text-[11px] text-zinc-400">
             {SPANS.length} spans · <span className="text-amber-200">{(TOTAL / 1000).toFixed(2)} s</span>
           </span>
@@ -115,7 +115,7 @@ export function TraceChallenge({ done, onSolved }: { done: boolean; onSolved: ()
         <div className="thin-scroll overflow-x-auto">
           <div className="min-w-[640px] px-3 py-2">
             {/* régua */}
-            <div className="grid grid-cols-[210px_minmax(0,1fr)_56px] items-end gap-2 pb-1 font-mono text-[10px] text-zinc-600">
+            <div className="grid grid-cols-[210px_minmax(0,1fr)_56px] items-end gap-2 pb-1 font-mono text-[10px] text-zinc-500">
               <span>span</span>
               <span className="relative h-4">
                 {ticks.map((t) => (

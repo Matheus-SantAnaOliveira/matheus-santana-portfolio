@@ -100,7 +100,7 @@ export function SqlChallenge({ done, onSolved }: { done: boolean; onSolved: () =
               <TechIcon brand="sql" size={13} colored />
               os_paradas.sql
             </span>
-            <span className="ml-auto hidden font-mono text-[10px] text-zinc-600 sm:inline">Ctrl + Enter executa</span>
+            <span className="ml-auto hidden font-mono text-[10px] text-zinc-500 sm:inline">Ctrl + Enter executa</span>
           </div>
           <div className="flex font-mono text-[13px] leading-[1.75]">
             <ol className="select-none py-3 pl-3 pr-3 text-right text-zinc-600" aria-hidden="true">
@@ -170,7 +170,7 @@ export function SqlChallenge({ done, onSolved }: { done: boolean; onSolved: () =
           </div>
           {res.error && <p className="px-4 py-3 font-mono text-[12px] text-rose-300">✗ {res.error}</p>}
           {res.result && (
-            <div className="thin-scroll max-h-72 overflow-auto">
+            <div className="thin-scroll max-h-72 overflow-auto" tabIndex={0} aria-label="Tabela de resultado da consulta">
               <table className="w-full min-w-[420px] border-collapse text-left font-mono text-[12px]">
                 <thead className="sticky top-0 bg-[#0d131b] text-[10px] uppercase tracking-[0.12em] text-zinc-500">
                   <tr>
@@ -185,7 +185,7 @@ export function SqlChallenge({ done, onSolved }: { done: boolean; onSolved: () =
                   {res.result.rows.map((row, i) => (
                     <tr key={i} className="border-t border-white/[0.05]">
                       {row.map((v, j) => (
-                        <td key={j} className={`whitespace-nowrap px-3 py-1.5 ${v === null ? "italic text-zinc-600" : typeof v === "number" ? "text-amber-200" : "text-zinc-200"}`}>
+                        <td key={j} className={`whitespace-nowrap px-3 py-1.5 ${v === null ? "italic text-zinc-500" : typeof v === "number" ? "text-amber-200" : "text-zinc-200"}`}>
                           {fmt(v)}
                         </td>
                       ))}
