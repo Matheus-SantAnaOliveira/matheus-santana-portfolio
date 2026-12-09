@@ -22,3 +22,6 @@ components-vault/
 # artefatos de teste
 test-results/
 playwright-report/
+
+# gravações de tela (pesadas, não vão para o repositório)
+videos/
