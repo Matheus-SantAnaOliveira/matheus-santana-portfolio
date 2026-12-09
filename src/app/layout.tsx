@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
 import { CookieConsent } from "@/components/ui/CookieConsent";
+import { CleanHashScroll } from "@/components/ui/CleanHashScroll";
 
 // GA4: só ativa com um ID válido (G-XXXX) em NEXT_PUBLIC_GA_ID
 const gaId = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID ?? "") ? process.env.NEXT_PUBLIC_GA_ID : undefined;
@@ -149,6 +150,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <CleanHashScroll />
         {gaId && <CookieConsent gaId={gaId} />}
       </body>
     </html>

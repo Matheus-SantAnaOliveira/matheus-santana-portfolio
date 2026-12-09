@@ -40,6 +40,11 @@ section[id] {
   outline-offset: 3px;
 }
 
+/* seções focadas por navegação de âncora (CleanHashScroll): recebem o foco, sem contorno */
+[data-anchor-target]:focus {
+  outline: none;
+}
+
 .glass-panel {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);

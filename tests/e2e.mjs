@@ -176,6 +176,27 @@ await test("case em inglês mostra o conteúdo traduzido e troca para a versão 
 });
 
 console.log("\nHome");
+await test("links de seção rolam até a seção sem deixar #âncora na URL", async () => {
+  const { page, ctx } = await open("/", { reducedMotion: "reduce" });
+  await page.getByRole("link", { name: "Ver projetos" }).first().click();
+  await page.waitForTimeout(400);
+  const urlHome = page.url();
+  const top = await page.evaluate(() => Math.round(document.getElementById("engenharia").getBoundingClientRect().top));
+  await ctx.close();
+  expect(urlHome === `${BASE}/`, `URL na home: ${urlHome}`);
+  expect(Math.abs(top) < 140, `seção fora do lugar: top=${top}`);
+
+  // vindo de outra página (/lab → /#contato): chega na seção e a URL fica limpa
+  const lab = await open("/lab", { reducedMotion: "reduce" });
+  await lab.page.goto(`${BASE}/#contato`, { waitUntil: "networkidle" });
+  await lab.page.waitForTimeout(400);
+  const urlFromLab = lab.page.url();
+  const contato = await lab.page.evaluate(() => Math.round(document.getElementById("contato").getBoundingClientRect().top));
+  await lab.ctx.close();
+  expect(urlFromLab === `${BASE}/`, `URL vinda de fora: ${urlFromLab}`);
+  expect(Math.abs(contato) < 200, `contato fora do lugar: top=${contato}`);
+});
+
 await test("cards de engenharia e produtos levam às páginas de case", async () => {
   const { page, ctx } = await open("/");
   const eng = await page.locator('#engenharia a[href="/projetos/f1-telemetry"]').count();
